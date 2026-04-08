@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OVN Co. LTD | Radiant Power for the Next Era</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#cbc3d9",
+                        "inverse-on-surface": "#322f39",
+                        "background": "#14121b",
+                        "tertiary-fixed-dim": "#00daf3",
+                        "surface-container-low": "#1c1a24",
+                        "surface-container-high": "#2b2933",
+                        "on-tertiary-fixed": "#001f24",
+                        "surface-bright": "#3b3842",
+                        "outline-variant": "#494456",
+                        "surface-dim": "#14121b",
+                        "outline": "#948da2",
+                        "on-secondary-fixed": "#2c1600",
+                        "on-background": "#e6e0ee",
+                        "secondary-fixed": "#ffdcbe",
+                        "inverse-surface": "#e6e0ee",
+                        "on-primary": "#3a0093",
+                        "surface-variant": "#36333e",
+                        "primary": "#cfbdff",
+                        "on-error": "#690005",
+                        "on-secondary-container": "#653900",
+                        "on-secondary-fixed-variant": "#693c00",
+                        "on-primary-container": "#d0beff",
+                        "surface": "#14121b",
+                        "on-primary-fixed": "#22005d",
+                        "surface-container": "#211e28",
+                        "on-tertiary-container": "#00dcf5",
+                        "primary-container": "#6200ee",
+                        "error": "#ffb4ab",
+                        "on-surface": "#e6e0ee",
+                        "surface-tint": "#cfbdff",
+                        "surface-container-lowest": "#0f0d16",
+                        "on-tertiary-fixed-variant": "#004f58",
+                        "on-primary-fixed-variant": "#5300cd",
+                        "on-tertiary": "#00363d",
+                        "inverse-primary": "#6d23f9",
+                        "tertiary": "#00daf3",
+                        "surface-container-highest": "#36333e",
+                        "primary-fixed": "#e8ddff",
+                        "tertiary-container": "#005d68",
+                        "on-secondary": "#4a2800",
+                        "tertiary-fixed": "#9cf0ff",
+                        "secondary": "#ffbf81",
+                        "secondary-fixed-dim": "#ffb870",
+                        "secondary-container": "#ff9800",
+                        "primary-fixed-dim": "#cfbdff",
+                        "on-error-container": "#ffdad6",
+                        "error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .chat-markdown p { line-height: 1.6; margin-bottom: 0.75rem; }
+        .chat-markdown strong { color: #ff9800; font-weight: 700; }
+        .chat-markdown ul { list-style-type: disc; padding-left: 1.25rem; margin-bottom: 0.75rem; }
+        .chat-markdown code { background: #0f0d16; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: monospace; }
+        .chat-markdown blockquote { border-left: 3px solid #cfbdff; padding-left: 1rem; font-style: italic; color: #cbc3d9; }
+        .glass-card { backdrop-filter: blur(12px); border: 1px solid rgba(148, 141, 162, 0.2); }
+        .hero-gradient { background: linear-gradient(45deg, #6200ee 0%, #14121b 100%); }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-secondary/30 selection:text-secondary">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-transparent backdrop-blur-md dark:bg-surface/80">
+<nav class="flex justify-between items-center px-8 py-6 max-w-screen-2xl mx-auto">
+<div class="text-2xl font-bold tracking-tighter text-violet-200 dark:text-violet-100 font-headline">OVN Co. LTD</div>
+<div class="hidden md:flex items-center space-gap-8 gap-x-8 font-manrope tracking-tight text-base">
+<a class="text-violet-200 border-b-2 border-violet-400 pb-1" href="#home">Home</a>
+<a class="text-slate-300 hover:text-white transition-colors hover:text-amber-300 transition-all duration-300" href="#mission">Mission</a>
+<a class="text-slate-300 hover:text-white transition-colors hover:text-amber-300 transition-all duration-300" href="#solutions">Solutions</a>
+<a class="text-slate-300 hover:text-white transition-colors hover:text-amber-300 transition-all duration-300" href="#portfolio">Portfolio</a>
+<a class="text-slate-300 hover:text-white transition-colors hover:text-amber-300 transition-all duration-300" href="#contact">Contact</a>
+</div>
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary px-6 py-2.5 rounded-full font-semibold hover:scale-95 transition-all duration-200 active:scale-90">
+                Get Started
+            </button>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-20 overflow-hidden" id="home">
+<div class="absolute inset-0 z-0">
+<img alt="Renewable infrastructure" class="w-full h-full object-cover opacity-30 grayscale mix-blend-luminosity" data-alt="Cinematic wide shot of massive offshore wind farm at twilight with deep purple sky and glowing orange horizon light reflections" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_thMCWiRd1G-7nE6ggmdn8tL62atGCv0b1vUyPW9EZCGCqO4dxy-8LbMfcI27wecn105G9Mq0x4sDk6ipZwtAPIxj7jz2mgD14i5aZLuBIdJ9amzDDawqsO1F8zqQduZ2FcmyLsjhpOCYrE2fRStY8TLdSloDf8tSg4of5Y2RAUZgLvAosbp3MZUqLB2VTbeaeqHO6nJ0Clww5gQH2VAHmxcoSbA5U8bVAE-chp7lI8YshZVvMdXONKp803-J1TNuhLjuXV9cH1g"/>
+<div class="absolute inset-0 bg-gradient-to-b from-background/10 via-background/60 to-background"></div>
+</div>
+<div class="container mx-auto px-8 relative z-10">
+<div class="max-w-4xl">
+<span class="inline-block px-4 py-1.5 mb-6 rounded-full bg-primary-container/20 border border-primary/30 text-primary font-label text-sm tracking-widest uppercase">The Next Energy Era</span>
+<h1 class="font-headline text-6xl md:text-8xl font-extrabold tracking-tighter leading-tight mb-8 text-on-background">
+                        RADIANT POWER FOR THE <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-tertiary to-secondary">NEXT ERA</span>
+</h1>
+<p class="text-xl md:text-2xl text-on-surface-variant max-w-2xl mb-10 leading-relaxed">
+                        We transform raw kinetic potential into an ethereal powerhouse, bridging the gap between industrial utility and digital lifestyle.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="px-8 py-4 bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-full font-bold text-lg shadow-2xl hover:scale-105 transition-transform">
+                            Ignite Growth
+                        </button>
+<button class="px-8 py-4 bg-transparent border-2 border-outline-variant/40 text-secondary rounded-full font-bold text-lg hover:bg-secondary/10 transition-colors">
+                            View Grid Stats
+                        </button>
+</div>
+</div>
+</div>
+<!-- Hero Floating Bento Element -->
+<div class="hidden lg:block absolute right-12 bottom-12 w-96 glass-card p-6 rounded-xl bg-surface-variant/60">
+<div class="flex items-center gap-4 mb-4">
+<span class="material-symbols-outlined text-tertiary animate-pulse" data-icon="bolt">bolt</span>
+<span class="text-sm font-label uppercase tracking-widest text-on-surface-variant">Live Grid Efficiency</span>
+</div>
+<div class="text-4xl font-headline font-bold text-primary mb-2">98.2%</div>
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full w-[98.2%] bg-gradient-to-r from-tertiary to-primary"></div>
+</div>
+</div>
+</section>
+<!-- About Us Section -->
+<section class="py-24 bg-surface-container-lowest" id="mission">
+<div class="container mx-auto px-8">
+<div class="grid lg:grid-cols-2 gap-16 items-center">
+<div class="relative">
+<div class="aspect-square rounded-2xl overflow-hidden glass-card p-2">
+<img alt="Solar panels" class="w-full h-full object-cover rounded-xl" data-alt="Extreme close-up of high-tech solar cells showing intricate crystalline patterns with a violet and blue color grade" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfzAuq3lVgO8QFbbdMGoMWBBZz-LQ3-oyOTqnOYtaH0fQ9BWhuaasHuTbmUZrom62BCUKT6jdq7DEz4msKuz9irLi0EAGNPIjYguJoNyxPwaL2Sl3i593VEhdMPYu3QEg2WvXO2mGdVlnPrc27AVMQeNBsNgKO7XfgVOPEcTlJrPn5CEhfpMNGi4SdM7U-wnCHtsDYKJoraL5CpDu_2z57aSbeLFt-M0JzDbkAJySdfawb4JkGjr8Ctx6-xOqUbwHH7p5cmhDsReQ"/>
+</div>
+<div class="absolute -bottom-8 -right-8 glass-card bg-surface-container-highest p-8 rounded-xl shadow-2xl">
+<div class="text-5xl font-headline font-black text-secondary">24/7</div>
+<div class="text-sm font-label text-on-surface-variant tracking-wider">RELIABLE ETHEREAL FLUX</div>
+</div>
+</div>
+<div>
+<h2 class="font-headline text-4xl md:text-5xl font-bold mb-8 leading-tight">TRANSFORMING RENEWABLES INTO AN <span class="text-primary">ETHEREAL POWERHOUSE</span></h2>
+<p class="text-lg text-on-surface-variant mb-6 leading-relaxed">
+                            At OVN Co. LTD, our mission transcends simple energy generation. We are architects of a new digital infrastructure where power is as seamless and invisible as the air we breathe.
+                        </p>
+<p class="text-lg text-on-surface-variant mb-8 leading-relaxed">
+                            Through our proprietary kinetic-violet resonance technology, we've achieved a record-breaking <strong>98.2% conversion efficiency</strong>, ensuring that not a single watt of potential is wasted in the transition to the future.
+                        </p>
+<div class="grid grid-cols-2 gap-8 pt-8">
+<div>
+<div class="text-3xl font-headline font-bold text-tertiary mb-1">12.4 GW</div>
+<div class="text-xs font-label text-outline uppercase tracking-widest">Total Installed Capacity</div>
+</div>
+<div>
+<div class="text-3xl font-headline font-bold text-secondary mb-1">Zero</div>
+<div class="text-xs font-label text-outline uppercase tracking-widest">Carbon Footprint Grid-Scale</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section class="py-24 bg-background" id="solutions">
+<div class="container mx-auto px-8">
+<div class="text-center max-w-3xl mx-auto mb-20">
+<h2 class="font-headline text-4xl md:text-5xl font-bold mb-6">OUR RADIANT SOLUTIONS</h2>
+<p class="text-on-surface-variant">Harnessing the three fundamental pillars of the modern grid.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<!-- Solar -->
+<div class="group p-8 rounded-2xl bg-surface-container-low hover:bg-surface-container-high transition-all duration-300 flex flex-col items-start h-full">
+<div class="w-16 h-16 rounded-xl bg-secondary-container/20 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="light_mode">light_mode</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-4 text-on-background">Luminescent Solar</h3>
+<p class="text-on-surface-variant mb-8 flex-grow">Advanced photovoltaic arrays that capture spectra invisible to standard cells, providing continuous power even in overcast urban environments.</p>
+<button class="text-secondary font-bold flex items-center gap-2 group-hover:gap-4 transition-all">
+                            Explore Spectra <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- Wind -->
+<div class="group p-8 rounded-2xl bg-surface-container-low hover:bg-surface-container-high transition-all duration-300 flex flex-col items-start h-full">
+<div class="w-16 h-16 rounded-xl bg-primary-container/20 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="air">air</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-4 text-on-background">Kinetic Wind</h3>
+<p class="text-on-surface-variant mb-8 flex-grow">Quiet, high-altitude wind harvesters that leverage jet stream currents to deliver massive baseload energy directly to metropolitan cores.</p>
+<button class="text-primary font-bold flex items-center gap-2 group-hover:gap-4 transition-all">
+                            View Turbine Data <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- Grid -->
+<div class="group p-8 rounded-2xl bg-surface-container-low hover:bg-surface-container-high transition-all duration-300 flex flex-col items-start h-full">
+<div class="w-16 h-16 rounded-xl bg-tertiary-container/20 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-tertiary text-3xl" data-icon="grid_view">grid_view</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-4 text-on-background">Ethereal Grid</h3>
+<p class="text-on-surface-variant mb-8 flex-grow">Our AI-driven distribution system that predicts demand surges and balances loads with sub-millisecond precision across continental distances.</p>
+<button class="text-tertiary font-bold flex items-center gap-2 group-hover:gap-4 transition-all">
+                            System Topology <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Portfolio Section -->
+<section class="py-24 bg-surface-container-lowest" id="portfolio">
+<div class="container mx-auto px-8">
+<div class="flex justify-between items-end mb-16">
+<div>
+<h2 class="font-headline text-4xl md:text-5xl font-bold mb-4">GLOBAL PROJECTS</h2>
+<p class="text-on-surface-variant">Deploying the powerhouse everywhere.</p>
+</div>
+<button class="hidden md:block px-6 py-3 bg-surface-container-high text-on-surface rounded-full border border-outline-variant/30 hover:bg-surface-container-highest transition-colors">
+                        View All Deployments
+                    </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-[800px]">
+<div class="md:col-span-8 group relative overflow-hidden rounded-2xl cursor-pointer">
+<img alt="Tokyo City" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Hyper-modern Tokyo cityscape at night with glowing neon violet and cyan lights reflecting off sleek glass towers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMiDaw2Sd23KWuHkuHULQAp3EE-zyCN_71ZjkWZFODc1z6jRGgalVw7yltSCQcZQ4FCF4re1PlFhUPAYcBx9UXCZy_AKzdBV3NOMT1AS-_TSOt7HsErsGekeOp4YpqAYXrFpG6dZm1CZDym11lDJr_9GoOunClKbXQzMnAJzTkfoD3dGMuj19j5vBwyeu7FXHjT88qKQYGoKkMCLMnd4WsJLP4DpPUtRBGwgUA3jpNJiPLsLYax-FgFnlR3x3A0VY_zYBzlOMUrzo"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-10">
+<h3 class="text-4xl font-headline font-extrabold text-white mb-2">Crypto-Grid Tokyo</h3>
+<p class="text-primary-fixed text-lg">Decentralized municipal energy for the 22nd century.</p>
+</div>
+</div>
+<div class="md:col-span-4 group relative overflow-hidden rounded-2xl cursor-pointer">
+<img alt="Zephyr Harbor" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Dramatic misty harbor with futuristic slender wind turbines spinning slowly in the blue morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgsb9AbkPhrC58GaLWvJs7dLtwZeNRLnPHO4fxa2oHj8bG4vXiVU82RyybRmQ1MCsM0G1I9BLndjLenzro1Xljb-s-CxOeH9KMdRgQxHqN-lq-lM4_LpDu6hJDr1xfKftva6cX0tL-z5rDLaWertmdgfephaBrbIhiXISaXVoSLeFM6EArco_KE7KbuUm_VHfRCZ8TPiCjBuRfgGKVQz6LM6wIgdY4l61ZOWFxLPQnq5HyOhBOgTC8yRUTvklRc-5HeoCX57q2d2w"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8">
+<h3 class="text-2xl font-headline font-bold text-white mb-1">Zephyr Harbor</h3>
+<p class="text-secondary text-sm font-label uppercase tracking-widest">Offshore Kinetic</p>
+</div>
+</div>
+<div class="md:col-span-4 group relative overflow-hidden rounded-2xl cursor-pointer">
+<img alt="Solar project" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Vast solar farm in a high-altitude desert with clear violet sky and sharp crystalline panels" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOUHU42K4VELX1neno_vQbxQQa5pfeHahrZjAKPVGsMPl2QnWQ1aO67t9KeFQj1D5thpTVCDXdEiw9lptyZ-wF9-n3KDKWZSwTaZjuAaUzGCrF0mOwo6poxEcPFU3QVotto5zYuLR8AaMqmkXzRmTerJZpnUURbtZu8GbnUsG7yfuwAUum05MSJkpP3w10YWbzU-jAn_1CaKPsrvOSNiyS-0FFU0vK8rehyG7cZ-3ykJyYYW83tzFVEkFYQjjxXwrcu_uHXuOrG94"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8">
+<h3 class="text-2xl font-headline font-bold text-white mb-1">Andean Array</h3>
+<p class="text-tertiary text-sm font-label uppercase tracking-widest">High Altitude Solar</p>
+</div>
+</div>
+<div class="md:col-span-8 group relative overflow-hidden rounded-2xl cursor-pointer">
+<img alt="Office building" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Interior of a modern glass office atrium at sunset with warm orange lighting and clean architectural lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHg-HR16AoEP8hWAsxdCmQLNbNlKED6vidjrGLVChVhiMwgxU3BzuUh3sAYoSgqwNVgxEKXguWazc7SXRNJ9j6gk_KT0CXbzZwHIriltitW1s7Rrvio4iIXUQgzUqZd0qfsrSRgKqQiCs1FM__DtvGLUmIC-pkg96-Jur8SNJD6vw-dV3QynRotQ_Pr0YVwUjnrbzQCwO6ILlfsw2cL-1MKAmx2rR8Nom7We3TGop6QdeADlFo8qMv5rDmngYKC5vK1mQh0WeC7CE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-10">
+<h3 class="text-4xl font-headline font-extrabold text-white mb-2">Nexus HQ Paris</h3>
+<p class="text-on-surface-variant text-lg">Integrating smart-glass energy harvesting in high-density areas.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-24 bg-background" id="contact">
+<div class="container mx-auto px-8">
+<div class="grid lg:grid-cols-2 gap-20">
+<div>
+<h2 class="font-headline text-5xl font-bold mb-8">CONNECT WITH THE GRID</h2>
+<p class="text-on-surface-variant text-xl mb-12">Whether you're looking for global infrastructure partnership or local ethereal solutions, we're ready to power your future.</p>
+<div class="space-y-8">
+<div class="flex items-start gap-6">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center flex-shrink-0 text-primary">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+</div>
+<div>
+<h4 class="font-bold text-lg mb-1">Global HQ</h4>
+<p class="text-on-surface-variant">88 Ethereal Way, Neon District<br/>Tokyo, Japan 150-0000</p>
+</div>
+</div>
+<div class="flex items-start gap-6">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center flex-shrink-0 text-secondary">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</div>
+<div>
+<h4 class="font-bold text-lg mb-1">Inquiries</h4>
+<p class="text-on-surface-variant">flux@ovn-energy.com<br/>support@ovn-energy.com</p>
+</div>
+</div>
+</div>
+<div class="mt-12 h-64 rounded-2xl overflow-hidden glass-card">
+<img alt="Map" class="w-full h-full object-cover grayscale" data-alt="Stylized dark minimalist map of Tokyo with violet and blue glowing routes" data-location="Tokyo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa2wBjwrXrRZeE3daPFdoR51wD_paNN2ZqYFO-EqQe7bo_c30TVbpgtttaJdPwm5YbXLUAjFEYp0oyGpR9CsB8C4WmYnIm9c0HAfWJ7HTg9_TJjFC7iAtAbr1PNWZK9AfRdVUGl1DpQ-NGmfPSeiax2CrriplPxb1z9Qg6R5N76bD2rYgQXwaTPiFb-GK6lePMEH0DR-cKKng-928fEg2PdtanDgpzg_DK2d0b3BZCGU6XoISvH_2OTK4MIj5FT9Q9Z2fAWOadyV4"/>
+</div>
+</div>
+<div class="bg-surface-container-low p-10 rounded-2xl">
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="text-xs font-label uppercase tracking-widest text-outline">Full Name</label>
+<input class="w-full bg-surface-container-lowest border-none border-b-2 border-outline-variant focus:border-secondary focus:ring-0 text-on-surface p-4 rounded-lg transition-all" placeholder="John Doe" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-label uppercase tracking-widest text-outline">Email Address</label>
+<input class="w-full bg-surface-container-lowest border-none border-b-2 border-outline-variant focus:border-secondary focus:ring-0 text-on-surface p-4 rounded-lg transition-all" placeholder="john@example.com" type="email"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-label uppercase tracking-widest text-outline">Your Message</label>
+<textarea class="w-full bg-surface-container-lowest border-none border-b-2 border-outline-variant focus:border-secondary focus:ring-0 text-on-surface p-4 rounded-lg transition-all resize-none" placeholder="How can we empower your project?" rows="5"></textarea>
+</div>
+<button class="w-full py-4 bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold text-lg rounded-full hover:scale-[1.02] active:scale-95 transition-all shadow-xl" type="submit">
+                                Send Transmission
+                            </button>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-950 dark:bg-surface w-full py-12 px-8">
+<div class="max-w-screen-2xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="text-xl font-black text-violet-200 font-headline">OVN Co. LTD</div>
+<div class="flex flex-wrap justify-center gap-x-8 text-slate-500 font-inter text-sm tracking-wide">
+<a class="hover:text-cyan-400 transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-cyan-400 transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-cyan-400 transition-colors" href="#">Grid Status</a>
+<a class="hover:text-cyan-400 transition-colors" href="#">Sustainability Report</a>
+</div>
+<div class="text-slate-500 font-inter text-sm tracking-wide">
+                © 2024 OVN Co. LTD. Powering the Ethereal Future.
+            </div>
+</div>
+</footer>
+<!-- Chatbot Widget -->
+<div class="fixed bottom-8 right-8 z-[100] flex flex-col items-end" id="chatbot">
+<!-- Chat Bubble (Trigger) -->
+<button class="w-16 h-16 rounded-full bg-primary-container text-on-primary-container shadow-2xl flex items-center justify-center hover:scale-110 transition-all duration-300" id="chat-trigger">
+<span class="material-symbols-outlined text-3xl" data-icon="chat_bubble">chat_bubble</span>
+</button>
+<!-- Chat Window -->
+<div class="hidden absolute bottom-20 right-0 w-[400px] max-h-[600px] glass-card bg-surface-variant/70 rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-bottom-5 fade-in duration-300" id="chat-window">
+<!-- Header -->
+<div class="p-6 bg-surface-container-highest flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="relative">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="absolute -bottom-1 -right-1 w-3 h-3 bg-tertiary rounded-full border-2 border-surface-container-highest animate-ping"></div>
+<div class="absolute -bottom-1 -right-1 w-3 h-3 bg-tertiary rounded-full border-2 border-surface-container-highest"></div>
+</div>
+<div>
+<h4 class="font-headline font-bold text-on-surface">OVN Energy Assistant</h4>
+<span class="text-[10px] uppercase tracking-tighter text-tertiary font-bold">Online &amp; Radiant</span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container-high rounded-full text-on-surface-variant transition-all" id="refresh-chat">
+<span class="material-symbols-outlined text-lg" data-icon="refresh" id="refresh-icon">refresh</span>
+</button>
+<button class="p-2 hover:bg-surface-container-high rounded-full text-on-surface-variant transition-all" id="close-chat">
+<span class="material-symbols-outlined text-lg" data-icon="close">close</span>
+</button>
+</div>
+</div>
+<!-- Chat History -->
+<div class="p-6 space-y-6 overflow-y-auto h-96 custom-scrollbar bg-surface-container-lowest/50" id="chat-history">
+<!-- Bot Message -->
+<div class="flex flex-col gap-2">
+<div class="self-start max-w-[85%] bg-surface-container-high p-4 rounded-xl rounded-tl-none ghost-border chat-markdown text-on-surface-variant text-sm">
+<p>Greetings. I am the OVN Energy Assistant. How can I help you navigate the <strong>ethereal powerhouse</strong> grid today?</p>
+<ul>
+<li>Check <strong>Luminescent Solar</strong> yields.</li>
+<li>Analyze <strong>Kinetic Wind</strong> currents.</li>
+<li>Optimize <strong>Ethereal Grid</strong> routing.</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Typing Animation (Hidden by default) -->
+<div class="hidden px-6 py-2" id="typing-indicator">
+<div class="flex gap-1.5 p-3 bg-surface-container-high rounded-full w-max">
+<div class="w-1.5 h-1.5 bg-primary rounded-full animate-bounce"></div>
+<div class="w-1.5 h-1.5 bg-primary rounded-full animate-bounce [animation-delay:0.2s]"></div>
+<div class="w-1.5 h-1.5 bg-primary rounded-full animate-bounce [animation-delay:0.4s]"></div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-4 bg-surface-container-highest flex gap-2">
+<input id="chat-input" class="flex-grow bg-surface-container-lowest border-none text-sm p-3 rounded-xl focus:ring-1 focus:ring-primary" placeholder="Type your transmission..." type="text"/>
+<button id="chat-submit" class="w-12 h-12 bg-primary text-on-primary rounded-xl flex items-center justify-center hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+</div>
+</div>
+<script type="module">
+        import OpenAI from "https://esm.sh/openai@4";
+
+        const openai = new OpenAI({
+            apiKey: "sk-4bd27113b7dc78d1-lh6jld-f4f9c69f",
+            baseURL: "https://9router.vuhai.io.vn/v1",
+            dangerouslyAllowBrowser: true
+        });
+
+        const chatTrigger = document.getElementById('chat-trigger');
+        const chatWindow = document.getElementById('chat-window');
+        const closeChat = document.getElementById('close-chat');
+        const refreshChat = document.getElementById('refresh-chat');
+        const refreshIcon = document.getElementById('refresh-icon');
+        const chatHistory = document.getElementById('chat-history');
+        const typingIndicator = document.getElementById('typing-indicator');
+        const chatInput = document.getElementById('chat-input');
+        const chatSubmit = document.getElementById('chat-submit');
+
+        let messages = [
+            { role: "system", content: "You are the OVN Energy Assistant, a helpful AI." }
+        ];
+
+        // Toggle Chat
+        chatTrigger.addEventListener('click', () => {
+            chatWindow.classList.toggle('hidden');
+        });
+
+        closeChat.addEventListener('click', () => {
+            chatWindow.classList.add('hidden');
+        });
+
+        // Refresh Chat Logic
+        refreshChat.addEventListener('click', () => {
+            // Spin animation
+            refreshIcon.classList.add('animate-spin');
+            setTimeout(() => {
+                refreshIcon.classList.remove('animate-spin');
+            }, 500);
+
+            // Reset history
+            chatHistory.innerHTML = '';
+            messages = [
+                { role: "system", content: "You are the OVN Energy Assistant, a helpful AI." }
+            ];
+            typingIndicator.classList.remove('hidden');
+
+            // Simulate typing after reset
+            setTimeout(() => {
+                typingIndicator.classList.add('hidden');
+                const welcomeMsg = `
+                    <div class="flex flex-col gap-2">
+                        <div class="self-start max-w-[85%] bg-surface-container-high p-4 rounded-xl rounded-tl-none ghost-border chat-markdown text-on-surface-variant text-sm">
+                            <p>Frequency reset complete. I am the OVN Energy Assistant. How can I help you navigate the <strong>ethereal powerhouse</strong> grid today?</p>
+                        </div>
+                    </div>
+                `;
+                chatHistory.insertAdjacentHTML('beforeend', welcomeMsg);
+            }, 1000);
+        });
+
+        const formatText = (text) => {
+            return text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br/>');
+        };
+
+        const appendMessage = (role, content) => {
+            const isUser = role === 'user';
+            const msgHtml = `
+                <div class="flex flex-col gap-2 ${isUser ? 'items-end' : 'items-start'} mt-4">
+                    <div class="${isUser ? 'bg-primary text-on-primary' : 'bg-surface-container-high text-on-surface-variant'} max-w-[85%] p-4 rounded-xl ${isUser ? 'rounded-tr-none' : 'rounded-tl-none'} chat-markdown text-sm">
+                        ${formatText(content)}
+                    </div>
+                </div>
+            `;
+            chatHistory.insertAdjacentHTML('beforeend', msgHtml);
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+        };
+
+        const handleSend = async () => {
+            const content = chatInput.value.trim();
+            if (!content) return;
+
+            chatInput.value = '';
+            appendMessage('user', content);
+            messages.push({ role: 'user', content });
+
+            typingIndicator.classList.remove('hidden');
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+
+            try {
+                const response = await openai.chat.completions.create({
+                    model: "ces-chatbot-gpt-5.4",
+                    messages: messages
+                });
+
+                const reply = response.choices[0].message.content;
+                messages.push({ role: 'assistant', content: reply });
+                typingIndicator.classList.add('hidden');
+                appendMessage('assistant', reply);
+            } catch (error) {
+                typingIndicator.classList.add('hidden');
+                appendMessage('assistant', 'Error: Connection lost. Please try again.');
+                console.error(error);
+            }
+        };
+
+        chatSubmit.addEventListener('click', handleSend);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleSend();
+        });
+
+        // Simple smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body></html>
