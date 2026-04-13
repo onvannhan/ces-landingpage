@@ -420,8 +420,70 @@
         const chatInput = document.getElementById('chat-input');
         const chatSubmit = document.getElementById('chat-submit');
 
+        // ===== BÀI 1: LEAD COLLECTION SYSTEM =====
+        const GAS_BACKEND_URL = 'YOUR_GAS_WEB_APP_URL'; // Thay bằng URL Web App sau khi deploy Code.gs
+
+        const generateSessionId = () =>
+            'sess_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+
+        let sessionId = generateSessionId();
+
+        const processAIResponse = (reply) => {
+            const tagRegex = /\|\|LEAD_DATA:\s*(\{[\s\S]*?\})\|\|/;
+            const match = reply.match(tagRegex);
+            // Xóa tag ẩn khỏi nội dung hiển thị
+            const cleanReply = reply.replace(/\|\|LEAD_DATA:[\s\S]*?\|\|/, '').trim();
+
+            if (match) {
+                try {
+                    const leadData = JSON.parse(match[1]);
+                    sendLeadToGAS({
+                        ...leadData,
+                        sessionId: sessionId,
+                        source: 'OVN Landing Page',
+                        chatHistory: messages
+                            .filter(m => m.role !== 'system')
+                            .map(m => m.role.toUpperCase() + ': ' + m.content)
+                            .join('\n')
+                    });
+                } catch (e) {
+                    console.error('Error parsing LEAD_DATA:', e);
+                }
+            }
+            return cleanReply;
+        };
+
+        const sendLeadToGAS = (data) => {
+            if (!GAS_BACKEND_URL || GAS_BACKEND_URL === 'YOUR_GAS_WEB_APP_URL') return;
+            fetch(GAS_BACKEND_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            }).catch(e => console.error('GAS send error:', e));
+        };
+        // ==========================================
+
         let messages = [
-            { role: "system", content: "You are the OVN Energy Assistant, a helpful AI." }
+            {
+                role: "system",
+                content: `Bạn là OVN Energy Assistant, trợ lý tư vấn bán hàng thân thiện của OVN Co. LTD — công ty năng lượng tái tạo hàng đầu.
+
+Nhiệm vụ:
+1. Tư vấn sản phẩm OVN: Luminescent Solar, Kinetic Wind, Ethereal Grid
+2. Dẫn dắt tự nhiên để thu thập đủ: Họ tên, Số điện thoại, Email
+3. Phân tích mức độ quan tâm và ý định mua hàng
+
+Khi đã có đủ tên + số điện thoại + email, chèn tag ẩn này vào CUỐI phản hồi (trên 1 dòng riêng):
+||LEAD_DATA: {"name": "...", "phone": "...", "email": "...", "interest": "...", "intent_level": "..."}||
+
+Quy tắc intent_level:
+- "hot": Ý định mua rõ ràng, hỏi báo giá, số lượng cụ thể, cần gấp
+- "warm": Quan tâm, đang cân nhắc, hỏi thêm thông tin
+- "cold": Tò mò chung, chưa có ý định rõ ràng
+
+Chỉ chèn tag 1 lần khi đủ thông tin. Tag sẽ bị ẩn, không hiển thị cho khách.`
+            }
         ];
 
         // Toggle Chat
@@ -435,16 +497,31 @@
 
         // Refresh Chat Logic
         refreshChat.addEventListener('click', () => {
-            // Spin animation
             refreshIcon.classList.add('animate-spin');
-            setTimeout(() => {
-                refreshIcon.classList.remove('animate-spin');
-            }, 500);
+            setTimeout(() => refreshIcon.classList.remove('animate-spin'), 500);
 
-            // Reset history
             chatHistory.innerHTML = '';
+            sessionId = generateSessionId(); // Reset session ID khi làm mới chat
             messages = [
-                { role: "system", content: "You are the OVN Energy Assistant, a helpful AI." }
+                {
+                    role: "system",
+                    content: `Bạn là OVN Energy Assistant, trợ lý tư vấn bán hàng thân thiện của OVN Co. LTD — công ty năng lượng tái tạo hàng đầu.
+
+Nhiệm vụ:
+1. Tư vấn sản phẩm OVN: Luminescent Solar, Kinetic Wind, Ethereal Grid
+2. Dẫn dắt tự nhiên để thu thập đủ: Họ tên, Số điện thoại, Email
+3. Phân tích mức độ quan tâm và ý định mua hàng
+
+Khi đã có đủ tên + số điện thoại + email, chèn tag ẩn này vào CUỐI phản hồi (trên 1 dòng riêng):
+||LEAD_DATA: {"name": "...", "phone": "...", "email": "...", "interest": "...", "intent_level": "..."}||
+
+Quy tắc intent_level:
+- "hot": Ý định mua rõ ràng, hỏi báo giá, số lượng cụ thể, cần gấp
+- "warm": Quan tâm, đang cân nhắc, hỏi thêm thông tin
+- "cold": Tò mò chung, chưa có ý định rõ ràng
+
+Chỉ chèn tag 1 lần khi đủ thông tin. Tag sẽ bị ẩn, không hiển thị cho khách.`
+                }
             ];
             typingIndicator.classList.remove('hidden');
 
@@ -496,8 +573,9 @@
                     messages: messages
                 });
 
-                const reply = response.choices[0].message.content;
-                messages.push({ role: 'assistant', content: reply });
+                const rawReply = response.choices[0].message.content;
+                const reply = processAIResponse(rawReply);
+                messages.push({ role: 'assistant', content: rawReply }); // Lưu full (kể cả tag) để AI nhớ context
                 typingIndicator.classList.add('hidden');
                 appendMessage('assistant', reply);
             } catch (error) {

@@ -1,0 +1,47 @@
+<style>
+  body { background: #f0f2f5; font-family: 'Segoe UI', sans-serif; }
+
+  /* Login */
+  .login-bg { background: linear-gradient(135deg, #0d6efd 0%, #0a4eb3 100%); }
+  .login-card { border-radius: 1rem; }
+
+  /* Summary cards */
+  .summary-card { border-radius: 0.75rem; transition: transform .15s; }
+  .summary-card:hover { transform: translateY(-2px); }
+  .summary-icon {
+    width: 48px; height: 48px; border-radius: 0.6rem;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+
+  /* Tables */
+  .table thead th { font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+  .table td { font-size: .88rem; }
+
+  /* Status badges */
+  .badge-ok       { background: #d1fae5; color: #065f46; }
+  .badge-warning  { background: #fef3c7; color: #92400e; }
+  .badge-critical { background: #fee2e2; color: #991b1b; }
+
+  /* Nav tabs */
+  .nav-tabs .nav-link { color: #495057; border: none; padding: .6rem 1rem; font-weight: 500; }
+  .nav-tabs .nav-link.active { color: #0d6efd; border-bottom: 2px solid #0d6efd; background: transparent; }
+  .nav-tabs .nav-link:hover:not(.active) { color: #0d6efd; background: #f0f2f5; border-radius: .4rem .4rem 0 0; }
+
+  /* Cards */
+  .card { border-radius: .75rem; }
+  .card-header { border-radius: .75rem .75rem 0 0 !important; font-size: .9rem; padding: .75rem 1rem; }
+
+  /* Role badges */
+  .role-admin   { background: #dbeafe; color: #1e40af; }
+  .role-staff   { background: #dcfce7; color: #166534; }
+  .role-viewer  { background: #f3f4f6; color: #374151; }
+
+  /* Toast */
+  #app-toast.bg-success { background: #198754 !important; }
+  #app-toast.bg-danger  { background: #dc3545 !important; }
+  #app-toast.bg-warning { background: #ffc107 !important; color: #000 !important; }
+
+  /* Spinner overlay */
+  #loading-overlay { display: none !important; }
+  #loading-overlay.show { display: flex !important; }
+</style>

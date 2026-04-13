@@ -1,0 +1,916 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>BÀI TẬP VỀ NHÀ - GOOGLE APPS SCRIPT</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="34121b12-971d-8098-ba70-c1ae44f86c1d" class="page sans"><header><div class="page-header-icon undefined"><span class="icon">📝</span></div><h1 class="page-title" dir="auto">BÀI TẬP VỀ NHÀ - GOOGLE APPS SCRIPT</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="ltr"><figure class="block-color-blue_background callout" style="white-space:pre-wrap;display:flex" id="34121b12-971d-809c-8f53-fd39634a1219"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">Tài liệu học tập chi tiết. Bạn có thể xem nhanh các phần qua mục lục (Table of Contents) bên dưới.</div></figure></div><div style="display:contents" dir="ltr"><nav id="34121b12-971d-801a-be76-e13e17198336" class="block-color-default table_of_contents"><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#34121b12-971d-806e-8bf2-f980ef6b42a6"><mark class="highlight-default">Bài 1: Tích hợp AI Chatbot thu thập Lead nâng cao ⭐⭐</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-8060-a923-e5d0514df4fd"><mark class="highlight-default">Bối cảnh thực tế</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-802a-850b-e03f83db5197"><mark class="highlight-default">Yêu cầu chi tiết</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-8032-bde7-c5755e60497b"><mark class="highlight-default">1. Cải tiến System Prompt</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-80ed-b4a5-f3a6b7391370"><mark class="highlight-default">2. Cập nhật Google Sheets</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-80a4-8461-f20b8647e379"><mark class="highlight-default">3. Cập nhật Backend (</mark><mark class="highlight-default"><code>Code.gs</code></mark><mark class="highlight-default">)</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-80cd-bb71-e90246961071"><mark class="highlight-default">4. Cập nhật Frontend</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-8017-b0c3-e52f9a768305"><mark class="highlight-default">Tiêu chí đạt</mark></a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#34121b12-971d-80e6-81f6-f385db9fe1a0"><mark class="highlight-default">Bài 2: Hệ thống Quản lý Kho hàng ⭐⭐⭐</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-80be-87bc-d274dcf79205"><mark class="highlight-default">Bối cảnh thực tế</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-80c1-aae7-d10179c166a6"><mark class="highlight-default">Thiết kế Database (Google Sheets)</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-80ac-92c5-d56049b5912f"><mark class="highlight-default">Sheet 1: </mark><mark class="highlight-default"><code>Categories</code></mark><mark class="highlight-default"> — Danh mục sản phẩm</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-8012-b4a0-cb5746599635"><mark class="highlight-default">Sheet 2: </mark><mark class="highlight-default"><code>Suppliers</code></mark><mark class="highlight-default"> — Nhà cung cấp</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-8054-ad0f-f9473f91b58c"><mark class="highlight-default">Sheet 3: </mark><mark class="highlight-default"><code>Products</code></mark><mark class="highlight-default"> — Sản phẩm</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-80e1-b3f0-d6f91cf98067"><mark class="highlight-default">Sheet 4: </mark><mark class="highlight-default"><code>Transactions</code></mark><mark class="highlight-default"> — Phiếu nhập/xuất kho</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-8085-b238-c049543d9302"><mark class="highlight-default">Sheet 5: </mark><mark class="highlight-default"><code>Warehouses</code></mark><mark class="highlight-default"> — Kho hàng</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-8058-ae96-dca460ba6623"><mark class="highlight-default">Sheet 6: </mark><mark class="highlight-default"><code>AlertRecipients</code></mark><mark class="highlight-default"> — Danh sách nhận cảnh báo</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-80fa-ab15-c4378449499b"><mark class="highlight-default">Sheet 7: </mark><mark class="highlight-default"><code>Users</code></mark><mark class="highlight-default"> — Quản lý người dùng &amp; phân quyền</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-806f-9a21-d38e57c8a760"><mark class="highlight-default">Yêu cầu chức năng Web App</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-8033-b9d8-fb4266107973"><mark class="highlight-default">Tab 1: 📊 Tổng quan (Dashboard)</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-801d-93a6-e9242c34127e"><mark class="highlight-default">Tab 2: 📦 Sản phẩm</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-80f2-bd7f-e5633bb1d2e9"><mark class="highlight-default">Tab 3: 📋 Nhập / Xuất kho</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-8037-b9d2-eb1d815c2730"><mark class="highlight-default">Tab 4: 🚨 Cảnh báo tồn kho</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-80ca-afd0-cb84a768d2bd"><mark class="highlight-default">Tab 5: 👥 Nhà cung cấp</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-80b0-a64c-c57706a27239"><mark class="highlight-default">Tab 6: 🔐 Quản lý người dùng (chỉ Admin)</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-800b-bcc9-d0f81db53f37"><mark class="highlight-default">Yêu cầu kỹ thuật bắt buộc</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-80b9-ae05-dc1ca648ca1b"><mark class="highlight-default">Nội dung Email cảnh báo tự động</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-803f-9e5f-e78d7ecd6d18"><mark class="highlight-default">🔐 Hướng dẫn chi tiết: Cách làm phân quyền trong Google Apps Script</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-804d-a446-f7472169d755"><mark class="highlight-default">Bước 1: Hiểu cách Apps Script nhận biết ai đang truy cập</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-80f4-a9fa-ca6ecb62435e"><mark class="highlight-default">Bước 2: Viết hàm kiểm tra quyền ở Backend (</mark><mark class="highlight-default"><code>Code.gs</code></mark><mark class="highlight-default">)</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-80d1-9827-eebbc22024dc"><mark class="highlight-default">Bước 3: Frontend kiểm tra quyền khi tải trang (</mark><mark class="highlight-default"><code>JavaScript.html</code></mark><mark class="highlight-default">)</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-8071-ba9f-cf5b5a8d251a"><mark class="highlight-default">Bước 4: Đánh dấu các thành phần UI cần phân quyền (</mark><mark class="highlight-default"><code>Index.html</code></mark><mark class="highlight-default">)</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-8094-8b86-d226e483c290"><mark class="highlight-default">Tổng kết luồng phân quyền</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#34121b12-971d-800a-b7b1-ca91e1b956bf"><mark class="highlight-default">Tiêu chí đạt</mark></a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#34121b12-971d-8042-bf42-eba69c1a1423"><mark class="highlight-default">📌 Hướng dẫn làm bài</mark></a></div></nav></div><div style="display:contents" dir="auto"><hr id="34121b12-971d-801a-b6d6-c0b5ba02956f"/></div><div style="display:contents" dir="auto"><blockquote id="34121b12-971d-8015-b5c1-dcdd0ff7e230" class=""><div style="display:contents" dir="auto"><p id="34121b12-971d-801b-83de-f2aaade88a0f" class=""><mark class="highlight-default"><strong>Buổi học:</strong></mark><mark class="highlight-default"> Tổng quan Google Apps Script &amp; Tích hợp AI</mark><mark class="highlight-default"><strong>Deadline:</strong></mark><mark class="highlight-default"> Trước buổi học tiếp theo</mark><mark class="highlight-default"><strong>Cách nộp:</strong></mark><mark class="highlight-default"> Share link Google Sheets (quyền View) + URL Web App đã deploy</mark></p></div></blockquote></div><div style="display:contents" dir="auto"><h2 id="34121b12-971d-806e-8bf2-f980ef6b42a6" class=""><mark class="highlight-default">Bài 1: Tích hợp AI Chatbot thu thập Lead nâng cao ⭐⭐</mark></h2></div><div style="display:contents" dir="auto"><blockquote id="34121b12-971d-80a7-b779-f7204ab58d73" class=""><div style="display:contents" dir="auto"><p id="34121b12-971d-80b2-a190-dc7901fd2b61" class=""><mark class="highlight-default">⏱ Thời gian ước tính: 60 phút</mark><mark class="highlight-default"><strong>Kiến thức áp dụng:</strong></mark><mark class="highlight-default"> Prompt Engineering, Session ID, fetch(), tag parsing, doPost(), Google Sheets, email notification</mark></p></div></blockquote></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-8060-a923-e5d0514df4fd" class=""><mark class="highlight-default">Bối cảnh thực tế</mark></h3></div><div style="display:contents" dir="auto"><p id="34121b12-971d-8078-aa19-c119f87de969" class=""><mark class="highlight-default">Ở buổi học, các bạn đã được hướng dẫn cách để AI Chatbot tự động trích xuất thông tin khách hàng (Tên, SĐT, Email) thông qua tag ẩn </mark><mark class="highlight-default"><code>||LEAD_DATA:...||</code></mark><mark class="highlight-default"> và ghi vào Google Sheets.</mark></p></div><div style="display:contents" dir="auto"><p id="34121b12-971d-80fc-840b-c248056e5fbe" class=""><mark class="highlight-default">Bài tập này yêu cầu </mark><mark class="highlight-default"><strong>nâng cấp hệ thống</strong></mark><mark class="highlight-default"> đó — thêm khả năng </mark><mark class="highlight-default"><strong>phân loại khách hàng tự động</strong></mark><mark class="highlight-default"> bằng AI, giúp đội Sales biết ngay ai là khách &quot;nóng&quot; cần gọi ngay.</mark></p></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-802a-850b-e03f83db5197" class=""><mark class="highlight-default">Yêu cầu chi tiết</mark></h3></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-8032-bde7-c5755e60497b" class=""><mark class="highlight-default">1. Cải tiến System Prompt</mark></h3></div><div style="display:contents" dir="auto"><p id="34121b12-971d-8022-a428-fa982da6eaa2" class=""><mark class="highlight-default">Bổ sung vào System Prompt của Chatbot để AI không chỉ trích xuất </mark><mark class="highlight-default"><code>name</code></mark><mark class="highlight-default">, </mark><mark class="highlight-default"><code>phone</code></mark><mark class="highlight-default">, </mark><mark class="highlight-default"><code>email</code></mark><mark class="highlight-default">, mà còn tự suy luận thêm </mark><mark class="highlight-default"><strong>2 trường mới</strong></mark><mark class="highlight-default">:</mark></p></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-801f-87dd-f6298ffa038a" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default"><code><strong>interest</strong></code></mark><mark class="highlight-default"> — Khách quan tâm sản phẩm/dịch vụ gì? (AI tự phân tích từ nội dung cuộc trò chuyện)</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-805c-9916-d1a79d4726fb" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default"><code><strong>intent_level</strong></code></mark><mark class="highlight-default"> — Mức độ sẵn sàng mua hàng: </mark><mark class="highlight-default"><code>hot</code></mark><mark class="highlight-default"> / </mark><mark class="highlight-default"><code>warm</code></mark><mark class="highlight-default"> / </mark><mark class="highlight-default"><code>cold</code></mark><mark class="highlight-default"> (AI tự đánh giá dựa trên ngữ cảnh hội thoại)</mark></li></ul></div><div style="display:contents" dir="auto"><p id="34121b12-971d-8069-ac53-fcb29b15961c" class=""><mark class="highlight-default"><strong>Tag mới có dạng:</strong></mark></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="34121b12-971d-8040-ae18-c596d6e5b168" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">||LEAD_DATA: {&quot;name&quot;: &quot;...&quot;, &quot;phone&quot;: &quot;...&quot;, &quot;email&quot;: &quot;...&quot;, &quot;interest&quot;: &quot;...&quot;, &quot;intent_level&quot;: &quot;...&quot;}||</code></pre></div><div style="display:contents" dir="auto"><p id="34121b12-971d-80f2-b271-f90b42a3b895" class=""><mark class="highlight-default"><strong>Ví dụ thực tế:</strong></mark></p></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8043-a0e4-ff0ec630409d" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default">Khách nhắn: </mark><em><mark class="highlight-default">&quot;Tôi là Minh, 0901234567. Tôi muốn mua ngay 5 bộ máy tính cho văn phòng mới, gửi báo giá qua email </mark></em><em><mark class="highlight-default"><a href="mailto:minh@company.com">minh@company.com</a></mark></em><em><mark class="highlight-default"> nhé&quot;</mark></em></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8006-9284-fc9d064399e0" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default">AI trả lời bình thường + chèn tag: </mark><mark class="highlight-default"><code>||LEAD_DATA: {&quot;name&quot;: &quot;Minh&quot;, &quot;phone&quot;: &quot;0901234567&quot;, &quot;email&quot;: &quot;minh@company.com&quot;, &quot;interest&quot;: &quot;Máy tính văn phòng (5 bộ)&quot;, &quot;intent_level&quot;: &quot;hot&quot;}||</code></mark></li></ul></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-80ed-b4a5-f3a6b7391370" class=""><mark class="highlight-default">2. Cập nhật Google Sheets</mark></h3></div><div style="display:contents" dir="auto"><p id="34121b12-971d-809c-b0b0-ebda85eb8296" class=""><mark class="highlight-default">Thêm 2 cột mới vào bảng tính Lead:</mark></p></div><div style="display:contents" dir="ltr"><table id="34121b12-971d-80ff-9c46-c034b50310c6" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="34121b12-971d-8089-b306-c087a266388c"><th id="hrMn" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Thời gian</mark></th><th id="o=;_" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Tên</mark></th><th id="S;v}" class="simple-table-header-color simple-table-header"><mark class="highlight-default">SĐT</mark></th><th id="mSdp" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Email</mark></th><th id="eSs&lt;" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Nguồn</mark></th><th id="e[fg" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Session ID</mark></th><th id="BwS]" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Lịch sử Chat</mark></th><th id="q?eC" class="simple-table-header-color simple-table-header"><mark class="highlight-default"><strong>Quan tâm</strong></mark></th><th id="VoXE" class="simple-table-header-color simple-table-header"><mark class="highlight-default"><strong>Mức độ</strong></mark></th></tr></div></thead><tbody></tbody></table></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-80a4-8461-f20b8647e379" class=""><mark class="highlight-default">3. Cập nhật Backend (</mark><mark class="highlight-default"><code>Code.gs</code></mark><mark class="highlight-default">)</mark></h3></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-801a-9c9f-de27bcde2f92" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default">Nhận và ghi thêm 2 trường </mark><mark class="highlight-default"><code>interest</code></mark><mark class="highlight-default"> và </mark><mark class="highlight-default"><code>intent_level</code></mark><mark class="highlight-default"> vào Google Sheets</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8000-83c6-c7f40e18e4b0" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default"><strong>Tính năng tự động cảnh báo:</strong></mark><mark class="highlight-default"> Khi </mark><mark class="highlight-default"><code>intent_level</code></mark><mark class="highlight-default"> = </mark><mark class="highlight-default"><code>&quot;hot&quot;</code></mark><mark class="highlight-default"> → gửi email thông báo đến sales team với nội dung:</mark></li></ul></div><div style="display:contents" dir="auto"><pre id="34121b12-971d-8037-a597-c5e06b8aad18" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">📢 KHÁCH HÀNG NÓNG - CẦN LIÊN HỆ NGAY!
+
+Tên: [Tên khách]
+SĐT: [Số điện thoại]
+Email: [Email]
+Quan tâm: [interest]
+Thời gian: [timestamp]
+
+Vui lòng liên hệ khách hàng này trong vòng 30 phút!</code></pre></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8014-b609-f42a269d449a" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default">Vẫn giữ nguyên logic </mark><mark class="highlight-default"><strong>cập nhật gộp theo Session ID</strong></mark><mark class="highlight-default"> đã học</mark></li></ul></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-80cd-bb71-e90246961071" class=""><mark class="highlight-default">4. Cập nhật Frontend</mark></h3></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-80cd-8d10-c53cb26d127d" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default">Sửa hàm </mark><mark class="highlight-default"><code>processAIResponse()</code></mark><mark class="highlight-default"> để parse thêm 2 trường mới (</mark><mark class="highlight-default"><code>interest</code></mark><mark class="highlight-default">, </mark><mark class="highlight-default"><code>intent_level</code></mark><mark class="highlight-default">)</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-809f-bca9-d74351766c2e" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default">Gửi đầy đủ dữ liệu lên Google Apps Script</mark></li></ul></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-8017-b0c3-e52f9a768305" class=""><mark class="highlight-default">Tiêu chí đạt</mark></h3></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8016-9c5c-cd4d408cf80e" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default">System Prompt hoạt động — AI trích xuất đúng 5 trường</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-806c-ad66-cdb95a1ab4e7" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default">Tag ẩn bị xóa sạch trước khi hiển thị cho khách</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-800a-a682-f9314330a0b7" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default">Dữ liệu ghi đúng vào Google Sheets (đủ 9 cột)</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-808c-b1df-cb9977d2d940" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default">Cùng Session ID → cập nhật gộp, không tạo dòng mới</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-801e-b243-c6fc3cd90fae" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default">Khách &quot;hot&quot; → email cảnh báo được gửi đi</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="34121b12-971d-80e6-81f6-f385db9fe1a0" class=""><mark class="highlight-default">Bài 2: Hệ thống Quản lý Kho hàng ⭐⭐⭐</mark></h2></div><div style="display:contents" dir="auto"><blockquote id="34121b12-971d-80ab-ae3d-e1ac6e38193a" class=""><div style="display:contents" dir="auto"><p id="34121b12-971d-804f-9670-dffd060c994d" class=""><mark class="highlight-default">⏱ Thời gian ước tính: 120 phút</mark><mark class="highlight-default"><strong>Kiến thức áp dụng:</strong></mark><mark class="highlight-default"> CRUD operations, multi-sheet database, auto-calculate, email notification, form validation, Google Charts, Bootstrap, server-side include, </mark><mark class="highlight-default"><strong>phân quyền người dùng (RBAC)</strong></mark></p></div></blockquote></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-80be-87bc-d274dcf79205" class=""><mark class="highlight-default">Bối cảnh thực tế</mark></h3></div><div style="display:contents" dir="auto"><p id="34121b12-971d-80ce-a2c3-eade37ca8542" class=""><mark class="highlight-default">Một cửa hàng kinh doanh thiết bị văn phòng cần một hệ thống web đơn giản để quản lý nhập/xuất kho, theo dõi tồn kho theo thời gian thực, quản lý nhà cung cấp, tự động cảnh báo khi hàng sắp hết, và </mark><mark class="highlight-default"><strong>phân quyền truy cập</strong></mark><mark class="highlight-default"> cho từng nhân viên.</mark></p></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-80c1-aae7-d10179c166a6" class=""><mark class="highlight-default">Thiết kế Database (Google Sheets)</mark></h3></div><div style="display:contents" dir="auto"><p id="34121b12-971d-80be-bb38-e187aa11d65a" class=""><mark class="highlight-default">Tạo một Google Sheets với </mark><mark class="highlight-default"><strong>7 sheet tabs</strong></mark><mark class="highlight-default"> như sau:</mark></p></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-80ac-92c5-d56049b5912f" class=""><mark class="highlight-default">Sheet 1: </mark><mark class="highlight-default"><code>Categories</code></mark><mark class="highlight-default"> — Danh mục sản phẩm</mark></h3></div><div style="display:contents" dir="ltr"><table id="34121b12-971d-8058-89df-d322acb92ce9" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="34121b12-971d-801d-bcf1-e90237ee2977"><th id="IkY\" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Cat_ID</mark></th><th id="\:jr" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Cat_Name</mark></th><th id="_uTj" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Description</mark></th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="34121b12-971d-809d-adfe-fd589214d6a3"><td id="IkY\" class=""><mark class="highlight-default">CAT001</mark></td><td id="\:jr" class=""><mark class="highlight-default">Văn phòng phẩm</mark></td><td id="_uTj" class=""><mark class="highlight-default">Bút, giấy, kẹp, ghim...</mark></td></tr></div><div style="display:contents" dir="ltr"><tr id="34121b12-971d-808e-bd9e-c2bf61367f9d"><td id="IkY\" class=""><mark class="highlight-default">CAT002</mark></td><td id="\:jr" class=""><mark class="highlight-default">Thiết bị IT</mark></td><td id="_uTj" class=""><mark class="highlight-default">Laptop, chuột, bàn phím...</mark></td></tr></div><div style="display:contents" dir="ltr"><tr id="34121b12-971d-8082-b1ae-c4737f46975d"><td id="IkY\" class=""><mark class="highlight-default">CAT003</mark></td><td id="\:jr" class=""><mark class="highlight-default">Nội thất</mark></td><td id="_uTj" class=""><mark class="highlight-default">Bàn, ghế, tủ...</mark></td></tr></div><div style="display:contents" dir="ltr"><tr id="34121b12-971d-807c-9073-eef24968e119"><td id="IkY\" class=""><mark class="highlight-default">CAT004</mark></td><td id="\:jr" class=""><mark class="highlight-default">Thiết bị in ấn</mark></td><td id="_uTj" class=""><mark class="highlight-default">Máy in, mực in, giấy in...</mark></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-8012-b4a0-cb5746599635" class=""><mark class="highlight-default">Sheet 2: </mark><mark class="highlight-default"><code>Suppliers</code></mark><mark class="highlight-default"> — Nhà cung cấp</mark></h3></div><div style="display:contents" dir="ltr"><table id="34121b12-971d-8003-afe5-edf778b6af68" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="34121b12-971d-804d-ae19-e50d82526e2b"><th id="oxif" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Supplier_ID</mark></th><th id="`?\i" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Supplier_Name</mark></th><th id="LUg^" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Contact_Person</mark></th><th id="gfET" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Phone</mark></th><th id=";`ai" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Email</mark></th><th id="N]q\" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Address</mark></th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="34121b12-971d-8042-9c33-fa598e768769"><td id="oxif" class=""><mark class="highlight-default">SUP001</mark></td><td id="`?\i" class=""><mark class="highlight-default">Công ty Thiên Long</mark></td><td id="LUg^" class=""><mark class="highlight-default">Nguyễn Văn A</mark></td><td id="gfET" class=""><mark class="highlight-default">0901111111</mark></td><td id=";`ai" class=""><mark class="highlight-default"><a href="mailto:order@thienlong.vn">order@thienlong.vn</a></mark></td><td id="N]q\" class=""><mark class="highlight-default">Q.Tân Phú, TP.HCM</mark></td></tr></div><div style="display:contents" dir="ltr"><tr id="34121b12-971d-802b-b9eb-c3ed5e3e5e35"><td id="oxif" class=""><mark class="highlight-default">SUP002</mark></td><td id="`?\i" class=""><mark class="highlight-default">Phong Vũ Trading</mark></td><td id="LUg^" class=""><mark class="highlight-default">Trần Thị B</mark></td><td id="gfET" class=""><mark class="highlight-default">0902222222</mark></td><td id=";`ai" class=""><mark class="highlight-default"><a href="mailto:sales@phongvu.vn">sales@phongvu.vn</a></mark></td><td id="N]q\" class=""><mark class="highlight-default">Q.10, TP.HCM</mark></td></tr></div><div style="display:contents" dir="ltr"><tr id="34121b12-971d-80fc-8cfa-fbcd04f6b81d"><td id="oxif" class=""><mark class="highlight-default">SUP003</mark></td><td id="`?\i" class=""><mark class="highlight-default">Nội thất Hòa Phát</mark></td><td id="LUg^" class=""><mark class="highlight-default">Lê Văn C</mark></td><td id="gfET" class=""><mark class="highlight-default">0903333333</mark></td><td id=";`ai" class=""><mark class="highlight-default"><a href="mailto:info@hoaphat.com">info@hoaphat.com</a></mark></td><td id="N]q\" class=""><mark class="highlight-default">Q.12, TP.HCM</mark></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-8054-ad0f-f9473f91b58c" class=""><mark class="highlight-default">Sheet 3: </mark><mark class="highlight-default"><code>Products</code></mark><mark class="highlight-default"> — Sản phẩm</mark></h3></div><div style="display:contents" dir="ltr"><table id="34121b12-971d-803b-9866-dcd24bed6867" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="34121b12-971d-800b-bbb9-c8fbd926db3b"><th id="R\]Y" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Product_ID</mark></th><th id="=|Pr" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Product_Name</mark></th><th id="F;|q" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Cat_ID</mark></th><th id="O@tZ" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Supplier_ID</mark></th><th id="VkL\" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Unit</mark></th><th id=":|ph" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Unit_Price</mark></th><th id="{wx@" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Min_Stock</mark></th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="34121b12-971d-803d-9454-d6a15463c0b5"><td id="R\]Y" class=""><mark class="highlight-default">SP001</mark></td><td id="=|Pr" class=""><mark class="highlight-default">Bút bi Thiên Long TL-08</mark></td><td id="F;|q" class=""><mark class="highlight-default">CAT001</mark></td><td id="O@tZ" class=""><mark class="highlight-default">SUP001</mark></td><td id="VkL\" class=""><mark class="highlight-default">Cây</mark></td><td id=":|ph" class=""><mark class="highlight-default">5000</mark></td><td id="{wx@" class=""><mark class="highlight-default">100</mark></td></tr></div><div style="display:contents" dir="ltr"><tr id="34121b12-971d-8058-9c52-d42850b010a1"><td id="R\]Y" class=""><mark class="highlight-default">SP002</mark></td><td id="=|Pr" class=""><mark class="highlight-default">Laptop Dell Vostro 3520</mark></td><td id="F;|q" class=""><mark class="highlight-default">CAT002</mark></td><td id="O@tZ" class=""><mark class="highlight-default">SUP002</mark></td><td id="VkL\" class=""><mark class="highlight-default">Cái</mark></td><td id=":|ph" class=""><mark class="highlight-default">15000000</mark></td><td id="{wx@" class=""><mark class="highlight-default">5</mark></td></tr></div><div style="display:contents" dir="ltr"><tr id="34121b12-971d-809e-8628-de3a6d10f3dd"><td id="R\]Y" class=""><mark class="highlight-default">SP003</mark></td><td id="=|Pr" class=""><mark class="highlight-default">Ghế xoay văn phòng HP</mark></td><td id="F;|q" class=""><mark class="highlight-default">CAT003</mark></td><td id="O@tZ" class=""><mark class="highlight-default">SUP003</mark></td><td id="VkL\" class=""><mark class="highlight-default">Cái</mark></td><td id=":|ph" class=""><mark class="highlight-default">1800000</mark></td><td id="{wx@" class=""><mark class="highlight-default">10</mark></td></tr></div><div style="display:contents" dir="ltr"><tr id="34121b12-971d-8097-9d3f-db7b6a31a71f"><td id="R\]Y" class=""><mark class="highlight-default">SP004</mark></td><td id="=|Pr" class=""><mark class="highlight-default">Giấy A4 Double A</mark></td><td id="F;|q" class=""><mark class="highlight-default">CAT001</mark></td><td id="O@tZ" class=""><mark class="highlight-default">SUP001</mark></td><td id="VkL\" class=""><mark class="highlight-default">Ram</mark></td><td id=":|ph" class=""><mark class="highlight-default">65000</mark></td><td id="{wx@" class=""><mark class="highlight-default">50</mark></td></tr></div><div style="display:contents" dir="ltr"><tr id="34121b12-971d-806f-a961-ed51963aab08"><td id="R\]Y" class=""><mark class="highlight-default">SP005</mark></td><td id="=|Pr" class=""><mark class="highlight-default">Mực in HP 107A</mark></td><td id="F;|q" class=""><mark class="highlight-default">CAT004</mark></td><td id="O@tZ" class=""><mark class="highlight-default">SUP002</mark></td><td id="VkL\" class=""><mark class="highlight-default">Hộp</mark></td><td id=":|ph" class=""><mark class="highlight-default">350000</mark></td><td id="{wx@" class=""><mark class="highlight-default">20</mark></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="34121b12-971d-8015-9e9a-f3e768149f0c" class=""><em><mark class="highlight-default">(Điền tối thiểu 10 sản phẩm đa dạng danh mục)</mark></em></p></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-80e1-b3f0-d6f91cf98067" class=""><mark class="highlight-default">Sheet 4: </mark><mark class="highlight-default"><code>Transactions</code></mark><mark class="highlight-default"> — Phiếu nhập/xuất kho</mark></h3></div><div style="display:contents" dir="ltr"><table id="34121b12-971d-8086-9339-daff48227422" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="34121b12-971d-80bd-b3a5-fdd1b00b3725"><th id="qa?c" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Trans_ID</mark></th><th id="_b=F" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Product_ID</mark></th><th id="rXR[" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Type</mark></th><th id="}^WV" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Quantity</mark></th><th id=";@J~" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Supplier_ID</mark></th><th id="@AX}" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Note</mark></th><th id="PEUM" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Created_By</mark></th><th id="kvYN" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Created_At</mark></th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="34121b12-971d-80e7-951d-f3ea5fce269e"><td id="qa?c" class=""><mark class="highlight-default">TXN20260301001</mark></td><td id="_b=F" class=""><mark class="highlight-default">SP001</mark></td><td id="rXR[" class=""><mark class="highlight-default">Nhập</mark></td><td id="}^WV" class=""><mark class="highlight-default">500</mark></td><td id=";@J~" class=""><mark class="highlight-default">SUP001</mark></td><td id="@AX}" class=""><mark class="highlight-default">Nhập lô Q1/2026</mark></td><td id="PEUM" class=""><mark class="highlight-default">Admin</mark></td><td id="kvYN" class=""><mark class="highlight-default">2026-03-01</mark></td></tr></div><div style="display:contents" dir="ltr"><tr id="34121b12-971d-8079-a431-fec467f634ea"><td id="qa?c" class=""><mark class="highlight-default">TXN20260305001</mark></td><td id="_b=F" class=""><mark class="highlight-default">SP001</mark></td><td id="rXR[" class=""><mark class="highlight-default">Xuất</mark></td><td id="}^WV" class=""><mark class="highlight-default">50</mark></td><td id=";@J~" class=""></td><td id="@AX}" class=""><mark class="highlight-default">Bán cho KH công ty X</mark></td><td id="PEUM" class=""><mark class="highlight-default">Admin</mark></td><td id="kvYN" class=""><mark class="highlight-default">2026-03-05</mark></td></tr></div><div style="display:contents" dir="ltr"><tr id="34121b12-971d-80fd-a9cc-c2db1f4e6b2b"><td id="qa?c" class=""><mark class="highlight-default">TXN20260310001</mark></td><td id="_b=F" class=""><mark class="highlight-default">SP002</mark></td><td id="rXR[" class=""><mark class="highlight-default">Nhập</mark></td><td id="}^WV" class=""><mark class="highlight-default">10</mark></td><td id=";@J~" class=""><mark class="highlight-default">SUP002</mark></td><td id="@AX}" class=""><mark class="highlight-default">Nhập máy mới</mark></td><td id="PEUM" class=""><mark class="highlight-default">Admin</mark></td><td id="kvYN" class=""><mark class="highlight-default">2026-03-10</mark></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-8085-b238-c049543d9302" class=""><mark class="highlight-default">Sheet 5: </mark><mark class="highlight-default"><code>Warehouses</code></mark><mark class="highlight-default"> — Kho hàng</mark></h3></div><div style="display:contents" dir="ltr"><table id="34121b12-971d-803e-9663-c834ba50dbb0" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="34121b12-971d-809a-b1c8-c19e769701dc"><th id="pNHC" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Warehouse_ID</mark></th><th id="FSZG" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Warehouse_Name</mark></th><th id="MYUA" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Location</mark></th><th id="az=h" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Manager</mark></th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="34121b12-971d-80ee-bebc-cdbcaf48ab76"><td id="pNHC" class=""><mark class="highlight-default">WH001</mark></td><td id="FSZG" class=""><mark class="highlight-default">Kho chính</mark></td><td id="MYUA" class=""><mark class="highlight-default">Q.Bình Thạnh, TP.HCM</mark></td><td id="az=h" class=""><mark class="highlight-default">Nguyễn Văn D</mark></td></tr></div><div style="display:contents" dir="ltr"><tr id="34121b12-971d-80f3-b493-f671a3f8deab"><td id="pNHC" class=""><mark class="highlight-default">WH002</mark></td><td id="FSZG" class=""><mark class="highlight-default">Kho phụ</mark></td><td id="MYUA" class=""><mark class="highlight-default">Q.Thủ Đức, TP.HCM</mark></td><td id="az=h" class=""><mark class="highlight-default">Trần Văn E</mark></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-8058-ae96-dca460ba6623" class=""><mark class="highlight-default">Sheet 6: </mark><mark class="highlight-default"><code>AlertRecipients</code></mark><mark class="highlight-default"> — Danh sách nhận cảnh báo</mark></h3></div><div style="display:contents" dir="ltr"><table id="34121b12-971d-80f5-934d-cabb395d96cd" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="34121b12-971d-807a-b99c-ddbe571c18c3"><th id="dBhC" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Email</mark></th><th id="pnMn" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Role</mark></th><th id="|guk" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Active</mark></th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="34121b12-971d-80e4-8ee5-f10ef146c43a"><td id="dBhC" class=""><mark class="highlight-default"><a href="mailto:manager@company.com">manager@company.com</a></mark></td><td id="pnMn" class=""><mark class="highlight-default">Quản lý kho</mark></td><td id="|guk" class=""><mark class="highlight-default">TRUE</mark></td></tr></div><div style="display:contents" dir="ltr"><tr id="34121b12-971d-8057-a935-d9443c5b7cb0"><td id="dBhC" class=""><mark class="highlight-default"><a href="mailto:purchasing@company.com">purchasing@company.com</a></mark></td><td id="pnMn" class=""><mark class="highlight-default">Bộ phận mua hàng</mark></td><td id="|guk" class=""><mark class="highlight-default">TRUE</mark></td></tr></div><div style="display:contents" dir="ltr"><tr id="34121b12-971d-800c-a7f8-e17b9205c44a"><td id="dBhC" class=""><mark class="highlight-default"><a href="mailto:director@company.com">director@company.com</a></mark></td><td id="pnMn" class=""><mark class="highlight-default">Giám đốc</mark></td><td id="|guk" class=""><mark class="highlight-default">FALSE</mark></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-80fa-ab15-c4378449499b" class=""><mark class="highlight-default">Sheet 7: </mark><mark class="highlight-default"><code>Users</code></mark><mark class="highlight-default"> — Quản lý người dùng &amp; phân quyền</mark></h3></div><div style="display:contents" dir="ltr"><table id="34121b12-971d-8081-a952-dc3b652ae363" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="34121b12-971d-80fb-bf92-f92e6ff0835b"><th id="H@e}" class="simple-table-header-color simple-table-header"><mark class="highlight-default">User_ID</mark></th><th id=":THC" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Email</mark></th><th id="m]}t" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Full_Name</mark></th><th id="Lfj&lt;" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Role</mark></th><th id="U|q^" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Active</mark></th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="34121b12-971d-8023-8dab-f68d8410701f"><td id="H@e}" class=""><mark class="highlight-default">U001</mark></td><td id=":THC" class=""><mark class="highlight-default"><a href="mailto:admin@gmail.com">admin@gmail.com</a></mark></td><td id="m]}t" class=""><mark class="highlight-default">Nguyễn Admin</mark></td><td id="Lfj&lt;" class=""><mark class="highlight-default">admin</mark></td><td id="U|q^" class=""><mark class="highlight-default">TRUE</mark></td></tr></div><div style="display:contents" dir="ltr"><tr id="34121b12-971d-8025-967c-cb600953c805"><td id="H@e}" class=""><mark class="highlight-default">U002</mark></td><td id=":THC" class=""><mark class="highlight-default"><a href="mailto:kho1@gmail.com">kho1@gmail.com</a></mark></td><td id="m]}t" class=""><mark class="highlight-default">Trần Thủ Kho</mark></td><td id="Lfj&lt;" class=""><mark class="highlight-default">warehouse_staff</mark></td><td id="U|q^" class=""><mark class="highlight-default">TRUE</mark></td></tr></div><div style="display:contents" dir="ltr"><tr id="34121b12-971d-80d8-bdc1-e816f15a747d"><td id="H@e}" class=""><mark class="highlight-default">U003</mark></td><td id=":THC" class=""><mark class="highlight-default"><a href="mailto:viewer@gmail.com">viewer@gmail.com</a></mark></td><td id="m]}t" class=""><mark class="highlight-default">Lê Nhân Viên</mark></td><td id="Lfj&lt;" class=""><mark class="highlight-default">viewer</mark></td><td id="U|q^" class=""><mark class="highlight-default">TRUE</mark></td></tr></div><div style="display:contents" dir="ltr"><tr id="34121b12-971d-806a-9d04-e8ec2dad4742"><td id="H@e}" class=""><mark class="highlight-default">U004</mark></td><td id=":THC" class=""><mark class="highlight-default"><a href="mailto:nghiviec@gmail.com">nghiviec@gmail.com</a></mark></td><td id="m]}t" class=""><mark class="highlight-default">Phạm Đã Nghỉ</mark></td><td id="Lfj&lt;" class=""><mark class="highlight-default">warehouse_staff</mark></td><td id="U|q^" class=""><mark class="highlight-default">FALSE</mark></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="34121b12-971d-8039-8851-d0f9d8b3d877" class=""><mark class="highlight-default"><strong>Giải thích các Role:</strong></mark></p></div><div style="display:contents" dir="ltr"><table id="34121b12-971d-80b0-9438-e7081bf5c119" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="34121b12-971d-8053-bdfb-c81235a660fa"><th id="\YcB" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Role</mark></th><th id="Bzzo" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Mô tả</mark></th><th id="wFAX" class="simple-table-header-color simple-table-header"><mark class="highlight-default">Quyền hạn</mark></th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="34121b12-971d-80cc-9840-e7af5a701463"><td id="\YcB" class=""><mark class="highlight-default"><code>admin</code></mark></td><td id="Bzzo" class=""><mark class="highlight-default">Quản trị viên</mark></td><td id="wFAX" class=""><mark class="highlight-default">Toàn quyền: Xem tất cả, CRUD sản phẩm, CRUD nhà cung cấp, Nhập/Xuất kho, Gửi cảnh báo, </mark><mark class="highlight-default"><strong>Quản lý người dùng</strong></mark></td></tr></div><div style="display:contents" dir="ltr"><tr id="34121b12-971d-8031-9656-d06a3275152b"><td id="\YcB" class=""><mark class="highlight-default"><code>warehouse_staff</code></mark></td><td id="Bzzo" class=""><mark class="highlight-default">Nhân viên kho</mark></td><td id="wFAX" class=""><mark class="highlight-default">Xem Dashboard, Xem sản phẩm, </mark><mark class="highlight-default"><strong>Nhập/Xuất kho</strong></mark><mark class="highlight-default">, Xem cảnh báo. </mark><mark class="highlight-default"><strong>KHÔNG</strong></mark><mark class="highlight-default"> được sửa/xóa sản phẩm, KHÔNG quản lý NCC, KHÔNG quản lý users</mark></td></tr></div><div style="display:contents" dir="ltr"><tr id="34121b12-971d-8059-9204-f53a4b641d00"><td id="\YcB" class=""><mark class="highlight-default"><code>viewer</code></mark></td><td id="Bzzo" class=""><mark class="highlight-default">Người xem</mark></td><td id="wFAX" class=""><mark class="highlight-default"><strong>Chỉ xem</strong></mark><mark class="highlight-default"> Dashboard, danh sách sản phẩm, cảnh báo. </mark><mark class="highlight-default"><strong>KHÔNG</strong></mark><mark class="highlight-default"> được thao tác gì</mark></td></tr></div></tbody></table></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="34121b12-971d-804a-964b-e921a738df32"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="34121b12-971d-8064-933c-d300328ec0e7" class=""><strong>LƯU Ý QUAN TRỌNG VỀ ĐĂNG NHẬP &amp; PHÂN QUYỀN (Dành cho tài khoản Gmail cá nhân)</strong></p></div><div style="display:contents" dir="auto"><p id="34121b12-971d-80d8-a250-c78ed7649ac3" class="">Trong thực tế, hàm <code>Session.getActiveUser().getEmail()</code> của Google Apps Script thường bị giới hạn quyền riêng tư và trả về chuỗi rỗng nếu web app được sử dụng bởi các tài khoản <code>@gmail.com</code> cá nhân (khi deploy ở chế độ <em>Execute as: Me</em>).</p></div><div style="display:contents" dir="auto"><p id="34121b12-971d-8005-8664-fbe49bff67d6" class="">Để hoàn thành trọn vẹn bài tập này trong thời gian 120 phút mà không cần thiết lập luồng xác thực OAuth2 hay Google Workspace phức tạp, các bạn hãy chuyển sang phương án <strong>Tự xây dựng Form Đăng nhập nội bộ</strong> theo các bước sau:</p></div><div style="display:contents" dir="auto"><p id="34121b12-971d-80fa-a79b-c22fe61896cf" class=""><strong>Bước 1: Cập nhật Database (Sheet 7 - Users)</strong><br/>Thêm một cột <code><strong>Password</strong></code> vào sau cột Email. Điền mật khẩu mặc định (ví dụ: <code>123456</code>) cho các tài khoản để phục vụ việc test.</p></div><div style="display:contents" dir="auto"><p id="34121b12-971d-8087-9fc8-e0fa4539aef9" class=""><strong>Bước 2: Cập nhật Giao diện (Frontend)</strong></p></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-80cf-81ff-cd49df83e349" class="bulleted-list"><li style="list-style-type:disc">Xây dựng một màn hình <strong>Đăng nhập</strong> cơ bản (gồm ô nhập Email, Password và nút Login). Màn hình này sẽ hiển thị đầu tiên khi truy cập Web App.</li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-80b6-b4fc-d1c4eebd5b57" class="bulleted-list"><li style="list-style-type:disc">Ẩn toàn bộ giao diện Dashboard và các menu của hệ thống kho hàng cho đến khi đăng nhập thành công.</li></ul></div><div style="display:contents" dir="auto"><p id="34121b12-971d-80ee-ae0c-ea048f38f09e" class=""><strong>Bước 3: Xử lý Xác thực (Backend - Code.gs)</strong></p></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8072-bac5-c09cf488af1f" class="bulleted-list"><li style="list-style-type:disc">Tạo hàm <code>checkLogin(email, password)</code> nhận dữ liệu từ Frontend truyền lên.</li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8076-9c47-fef0f8ef5ee0" class="bulleted-list"><li style="list-style-type:disc">Hàm này sẽ quét trong Sheet <code>Users</code>:<div style="display:contents" dir="auto"><ul id="34121b12-971d-807f-8d14-fa54fecf38cf" class="bulleted-list"><li style="list-style-type:circle">Nếu khớp Email &amp; Password + trạng thái <code>Active = TRUE</code> ➡️ Trả về thông tin User (Role, FullName...) để Frontend áp dụng ẩn/hiện các nút bấm.</li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-80ff-af43-de21efbf8785" class="bulleted-list"><li style="list-style-type:circle">Nếu sai thông tin hoặc <code>Active = FALSE</code> ➡️ Trả về lỗi để Frontend thông báo cho người dùng.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><p id="34121b12-971d-8068-96cb-c381ae5e99e1" class=""><strong>Bước 4: Trải nghiệm người dùng (UX - Tùy chọn nâng cao)</strong></p></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-80f2-8788-cd83dd11a6a9" class="bulleted-list"><li style="list-style-type:disc">Ở phía Frontend (JavaScript), sau khi đăng nhập thành công, hãy thử tìm hiểu và sử dụng <code>localStorage.setItem(&#x27;user&#x27;, ...)</code> để lưu thông tin đăng nhập vào trình duyệt. Nhờ đó, nếu lỡ F5 (Refresh) lại trang, người dùng sẽ không bị bắt đăng nhập lại từ đầu.</li></ul></div><div style="display:contents" dir="auto"><p id="34121b12-971d-804f-b8df-f440b0243c67" class="">⚠️ <strong>CẢNH BÁO BẢO MẬT (Security Alert):</strong><em>Việc lưu mật khẩu dạng văn bản thuần (plain-text) trực tiếp trên Google Sheets trong bài tập này </em><em><strong>chỉ mang tính chất thực hành thuật toán và logic phân quyền (RBAC)</strong></em><em>. Trong các dự án thực tế của doanh nghiệp, tuyệt đối không lưu mật khẩu trần. Mật khẩu phải được mã hóa (Hashing) hoặc hệ thống phải dùng các dịch vụ quản lý danh tính chuyên nghiệp (như Single Sign-On, Firebase Auth).</em></p></div></div></figure></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-806f-9a21-d38e57c8a760" class=""><mark class="highlight-default">Yêu cầu chức năng Web App</mark></h3></div><div style="display:contents" dir="auto"><p id="34121b12-971d-8000-b50d-d52a05e2abf0" class=""><mark class="highlight-default">Xây dựng Web App hoàn chỉnh với </mark><mark class="highlight-default"><strong>6 tab chính</strong></mark><mark class="highlight-default">:</mark></p></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-8033-b9d8-fb4266107973" class=""><mark class="highlight-default">Tab 1: 📊 Tổng quan (Dashboard)</mark></h3></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-80ff-8c83-fc122a761602" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default">Hiển thị </mark><mark class="highlight-default"><strong>4 thẻ tóm tắt (summary cards)</strong></mark><mark class="highlight-default">: Tổng sản phẩm, Tổng giao dịch tháng này, Số sản phẩm sắp hết hàng, Tổng giá trị tồn kho</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-80f9-ad63-c14c4f89f064" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default"><strong>1 biểu đồ Pie Chart</strong></mark><mark class="highlight-default">: Tỷ lệ tồn kho theo danh mục</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-804d-93e9-fbf8dfff4318" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default"><strong>1 biểu đồ Bar Chart</strong></mark><mark class="highlight-default">: Top 5 sản phẩm tồn kho nhiều nhất</mark></li></ul></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-801d-93a6-e9242c34127e" class=""><mark class="highlight-default">Tab 2: 📦 Sản phẩm</mark></h3></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-800f-b614-db549b822543" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default">Hiển thị bảng danh sách sản phẩm, kèm theo:</mark><div style="display:contents" dir="auto"><ul id="34121b12-971d-8018-85ee-eb0087daaf9f" class="bulleted-list"><li style="list-style-type:circle"><mark class="highlight-default"><strong>Tên danh mục</strong></mark><mark class="highlight-default"> (lookup từ </mark><mark class="highlight-default"><code>Categories</code></mark><mark class="highlight-default">)</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8007-93f0-d6d3d2c9b7d2" class="bulleted-list"><li style="list-style-type:circle"><mark class="highlight-default"><strong>Tên nhà cung cấp</strong></mark><mark class="highlight-default"> (lookup từ </mark><mark class="highlight-default"><code>Suppliers</code></mark><mark class="highlight-default">)</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-80a5-ad06-dbc9db429ec8" class="bulleted-list"><li style="list-style-type:circle"><mark class="highlight-default"><strong>Tồn kho hiện tại</strong></mark><mark class="highlight-default"> (tính realtime = Tổng Nhập − Tổng Xuất từ </mark><mark class="highlight-default"><code>Transactions</code></mark><mark class="highlight-default">)</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8084-8ec1-c54740a649b5" class="bulleted-list"><li style="list-style-type:circle"><mark class="highlight-default"><strong>Trạng thái</strong></mark><mark class="highlight-default">: 🟢 Đủ hàng / 🟡 Sắp hết (≤ Min_Stock × 1.5) / 🔴 Hết hàng (≤ Min_Stock)</mark></li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-809e-92e3-fcc9f80af1fc" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default">CRUD: Thêm, sửa, xóa sản phẩm</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8011-9961-e98f37c7d278" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default">Dropdown chọn </mark><mark class="highlight-default"><code>Category</code></mark><mark class="highlight-default"> và </mark><mark class="highlight-default"><code>Supplier</code></mark><mark class="highlight-default"> (lấy từ sheets tương ứng)</mark></li></ul></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-80f2-bd7f-e5633bb1d2e9" class=""><mark class="highlight-default">Tab 3: 📋 Nhập / Xuất kho</mark></h3></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8021-8bb7-dec91ae62dcb" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default">Form tạo phiếu nhập hoặc xuất kho:</mark><div style="display:contents" dir="auto"><ul id="34121b12-971d-80f8-b177-e72d695dff9e" class="bulleted-list"><li style="list-style-type:circle"><mark class="highlight-default">Chọn loại: </mark><mark class="highlight-default"><code>Nhập</code></mark><mark class="highlight-default"> hoặc </mark><mark class="highlight-default"><code>Xuất</code></mark></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-809c-b4da-eb2c3d10276a" class="bulleted-list"><li style="list-style-type:circle"><mark class="highlight-default">Chọn sản phẩm (dropdown)</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8026-8bb4-dce381e8d225" class="bulleted-list"><li style="list-style-type:circle"><mark class="highlight-default">Nhập số lượng</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-804f-b3c6-cc41c75d4320" class="bulleted-list"><li style="list-style-type:circle"><mark class="highlight-default">Nếu là </mark><mark class="highlight-default"><code>Nhập</code></mark><mark class="highlight-default"> → chọn nhà cung cấp (dropdown)</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-804d-a15e-f4a4eb441a41" class="bulleted-list"><li style="list-style-type:circle"><mark class="highlight-default">Ghi chú (tùy chọn)</mark></li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-806b-9873-f55546ca8f4b" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default"><strong>Validation:</strong></mark><div style="display:contents" dir="auto"><ul id="34121b12-971d-80f9-9b41-e363962c61a3" class="bulleted-list"><li style="list-style-type:circle"><mark class="highlight-default">Khi chọn </mark><mark class="highlight-default"><code>Xuất</code></mark><mark class="highlight-default">: Kiểm tra tồn kho hiện tại ≥ số lượng xuất → nếu không đủ, hiển thị lỗi: </mark><em><mark class="highlight-default">&quot;Tồn kho chỉ còn X, không thể xuất Y&quot;</mark></em></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8049-9c7e-e2c67c9e9cf4" class="bulleted-list"><li style="list-style-type:circle"><mark class="highlight-default">Số lượng phải &gt; 0</mark></li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-807a-8d43-f97ffc459d44" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default"><strong>Auto-generate Trans_ID</strong></mark><mark class="highlight-default"> format: </mark><mark class="highlight-default"><code>TXN</code></mark><mark class="highlight-default"> + </mark><mark class="highlight-default"><code>YYYYMMDD</code></mark><mark class="highlight-default"> + </mark><mark class="highlight-default"><code>XXX</code></mark><mark class="highlight-default"> (số thứ tự trong ngày)</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-80e6-92d3-ea22f654ea0f" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default">Hiển thị bảng lịch sử giao dịch gần đây (20 dòng mới nhất)</mark></li></ul></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-8037-b9d2-eb1d815c2730" class=""><mark class="highlight-default">Tab 4: 🚨 Cảnh báo tồn kho</mark></h3></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-80e4-960d-e813b11538cd" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default">Hiển thị danh sách tất cả sản phẩm có </mark><mark class="highlight-default"><strong>tồn kho ≤ Min_Stock</strong></mark></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8026-acd4-fc89f2f64a0e" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default">Mỗi dòng hiển thị: Mã SP, Tên SP, Tồn kho hiện tại, Min_Stock, Nhà cung cấp (tên + SĐT)</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-80d0-8787-d9f0743b3232" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default">Nút </mark><mark class="highlight-default"><strong>&quot;Gửi cảnh báo ngay&quot;</strong></mark><mark class="highlight-default"> → gửi email tổng hợp tất cả sản phẩm thiếu hàng đến các email trong sheet </mark><mark class="highlight-default"><code>AlertRecipients</code></mark><mark class="highlight-default"> (chỉ những dòng </mark><mark class="highlight-default"><code>Active = TRUE</code></mark><mark class="highlight-default">)</mark></li></ul></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-80ca-afd0-cb84a768d2bd" class=""><mark class="highlight-default">Tab 5: 👥 Nhà cung cấp</mark></h3></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8032-9ebc-e841fbe0a8a2" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default">Hiển thị bảng danh sách nhà cung cấp</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-80e7-bcce-f25ba93430c1" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default">CRUD: Thêm, sửa, xóa nhà cung cấp</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-80be-adf0-ec8541be69f2" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default"><strong>Chỉ </strong></mark><mark class="highlight-default"><code><strong>admin</strong></code></mark><mark class="highlight-default"><strong> mới thấy tab này</strong></mark></li></ul></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-80b0-a64c-c57706a27239" class=""><mark class="highlight-default">Tab 6: 🔐 Quản lý người dùng (chỉ Admin)</mark></h3></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-804b-9f4b-fb966c17b35e" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default">Hiển thị bảng danh sách người dùng (Email, Tên, Role, Trạng thái)</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-805d-8ef7-dcc95a7227a3" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default">Thêm người dùng mới (nhập email Google, chọn role)</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-80db-82ea-ca798a49f344" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default">Sửa role / vô hiệu hóa tài khoản (chuyển </mark><mark class="highlight-default"><code>Active</code></mark><mark class="highlight-default"> = FALSE)</mark></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-804f-af98-e5fbd0b56210" class="bulleted-list"><li style="list-style-type:disc"><mark class="highlight-default"><strong>Tab này chỉ hiển thị với user có role = </strong></mark><mark class="highlight-default"><code><strong>admin</strong></code></mark></li></ul></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-800b-bcc9-d0f81db53f37" class=""><mark class="highlight-default">Yêu cầu kỹ thuật bắt buộc</mark></h3></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-80a0-9d84-d2d449438bb3" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default">Tách 4 file: </mark><mark class="highlight-default"><code>Code.gs</code></mark><mark class="highlight-default">, </mark><mark class="highlight-default"><code>Index.html</code></mark><mark class="highlight-default">, </mark><mark class="highlight-default"><code>CSS.html</code></mark><mark class="highlight-default">, </mark><mark class="highlight-default"><code>JavaScript.html</code></mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-80eb-9b20-ddeb060c4571" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default">Sử dụng </mark><mark class="highlight-default"><code>include()</code></mark><mark class="highlight-default"> để nhúng CSS và JavaScript vào HTML</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8086-a8e0-f220bb1e2fe2" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default">Tồn kho tính </mark><mark class="highlight-default"><strong>realtime từ sheet Transactions</strong></mark><mark class="highlight-default"> — KHÔNG lưu cột tồn kho cứng trong sheet Products</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-80b3-b804-fea5829117df" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default">Khi xuất kho mà sản phẩm rơi xuống ≤ </mark><mark class="highlight-default"><code>Min_Stock</code></mark><mark class="highlight-default"> → </mark><mark class="highlight-default"><strong>tự động gửi email cảnh báo</strong></mark><mark class="highlight-default"> (không cần bấm nút)</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8028-a044-ea03f68d7187" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default">Có loading spinner khi tải dữ liệu</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8017-8a96-ce331a7cba3a" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default">Có toast notification khi thao tác thành công/thất bại</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8042-a56b-e05676b22110" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default">Sử dụng Bootstrap cho giao diện</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-80ea-847b-eeba47e2c38c" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default">Dashboard sử dụng Google Charts</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8081-8beb-f9b4ecd9d0e5" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default"><strong>Phân quyền hoạt động đúng</strong></mark><mark class="highlight-default"> (xem hướng dẫn chi tiết bên dưới)</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8053-a81e-fa2cd31907df" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default">Code phải chạy được ngay sau khi deploy, không có lỗi</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-80b9-ae05-dc1ca648ca1b" class=""><mark class="highlight-default">Nội dung Email cảnh báo tự động</mark></h3></div><div style="display:contents" dir="auto"><pre id="34121b12-971d-8053-bd51-f33c8b757c03" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">⚠️ CẢNH BÁO TỒN KHO THẤP
+
+Sản phẩm: [Tên SP] (Mã: [Product_ID])
+Danh mục: [Tên danh mục]
+Tồn kho hiện tại: [X] [đơn vị]
+Mức tối thiểu: [Min_Stock] [đơn vị]
+Nhà cung cấp: [Tên NCC] - SĐT: [Phone NCC]
+
+Vui lòng liên hệ nhà cung cấp để đặt hàng bổ sung!
+
+---
+Hệ thống Quản lý Kho — Thông báo tự động</code></pre></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-803f-9e5f-e78d7ecd6d18" class=""><mark class="highlight-default">🔐 Hướng dẫn chi tiết: Cách làm phân quyền trong Google Apps Script</mark></h3></div><div style="display:contents" dir="auto"><blockquote id="34121b12-971d-80ef-8884-ca689f799527" class=""><div style="display:contents" dir="auto"><p id="34121b12-971d-8023-bd71-cb8debf8c77e" class=""><mark class="highlight-default">Phân quyền là phần </mark><mark class="highlight-default"><strong>khó nhất</strong></mark><mark class="highlight-default"> của bài này. Dưới đây là hướng dẫn từng bước.</mark></p></div></blockquote></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-804d-a446-f7472169d755" class=""><mark class="highlight-default">Bước 1: Hiểu cách Apps Script nhận biết ai đang truy cập</mark></h3></div><div style="display:contents" dir="auto"><p id="34121b12-971d-80a2-88f6-d44a9a7d6353" class=""><mark class="highlight-default">Khi deploy Web App với cấu hình </mark><mark class="highlight-default"><strong>Execute as: Me</strong></mark><mark class="highlight-default"> + </mark><mark class="highlight-default"><strong>Who has access: Anyone</strong></mark><mark class="highlight-default">, Google Apps Script cung cấp hàm đặc biệt:</mark></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js" integrity="sha512-m3JYEI6gx5fh9jF10FjGoMzVKcV2N6nchcDcqPCdI1L3R2WQV7br2XVNR8iTLb2daOMRl3zldbcfT40xU2ntVw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="34121b12-971d-8051-b55e-e6e08ddb21f6" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">// Hàm này trả về email của NGƯỜI ĐANG TRUY CẬP web app
+var userEmail = Session.getActiveUser().getEmail();</code></pre></div><div style="display:contents" dir="auto"><blockquote id="34121b12-971d-80f7-85fb-f74ba6578f6e" class=""><div style="display:contents" dir="auto"><p id="34121b12-971d-80e9-a22d-df6205964888" class=""><mark class="highlight-default">⚠️ </mark><mark class="highlight-default"><strong>Lưu ý quan trọng:</strong></mark><mark class="highlight-default"> Hàm </mark><mark class="highlight-default"><code>Session.getActiveUser().getEmail()</code></mark><mark class="highlight-default"> chỉ trả về email khi người truy cập </mark><mark class="highlight-default"><strong>đã đăng nhập Google</strong></mark><mark class="highlight-default"> VÀ web app được deploy ở chế độ </mark><mark class="highlight-default"><strong>&quot;Anyone&quot;</strong></mark><mark class="highlight-default"> (không phải &quot;Anyone, even anonymous&quot;). Nếu deploy ở chế độ &quot;Anyone, even anonymous&quot; thì hàm này trả về chuỗi rỗng.</mark></p></div></blockquote></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-80f4-a9fa-ca6ecb62435e" class=""><mark class="highlight-default">Bước 2: Viết hàm kiểm tra quyền ở Backend (</mark><mark class="highlight-default"><code>Code.gs</code></mark><mark class="highlight-default">)</mark></h3></div><div style="display:contents" dir="auto"><p id="34121b12-971d-80b0-8474-cdbbc767b7df" class=""><mark class="highlight-default">Tạo các hàm phục vụ việc phân quyền:</mark></p></div><div style="display:contents" dir="auto"><pre id="34121b12-971d-80ea-87e7-e5f9600bfffe" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">/**
+ * Lấy thông tin user hiện tại từ sheet Users
+ * Hàm này sẽ được gọi từ Frontend qua google.script.run
+ */
+function getCurrentUser() {
+  var email = Session.getActiveUser().getEmail();
+  
+  if (!email) {
+    return { error: &#x27;NOT_LOGGED_IN&#x27;, message: &#x27;Vui lòng đăng nhập Google&#x27; };
+  }
+  
+  var sheet = SpreadsheetApp.openById(&#x27;YOUR_ID&#x27;).getSheetByName(&#x27;Users&#x27;);
+  var data = sheet.getDataRange().getValues();
+  
+  for (var i = 1; i &lt; data.length; i++) {
+    if (data[i][1].toString().toLowerCase() === email.toLowerCase()) {
+      if (data[i][4] === true || data[i][4] === &#x27;TRUE&#x27;) {
+        return {
+          userId: data[i][0],
+          email: data[i][1],
+          fullName: data[i][2],
+          role: data[i][3],
+          active: true
+        };
+      } else {
+        return { error: &#x27;INACTIVE&#x27;, message: &#x27;Tài khoản đã bị vô hiệu hóa&#x27; };
+      }
+    }
+  }
+  
+  return { error: &#x27;NOT_FOUND&#x27;, message: &#x27;Email &#x27; + email + &#x27; chưa được cấp quyền&#x27; };
+}
+
+/**
+ * Kiểm tra quyền trước khi thực hiện thao tác
+ * Gọi hàm này ở đầu mỗi hàm CRUD
+ */
+function checkPermission(requiredRoles) {
+  var user = getCurrentUser();
+  if (user.error) throw new Error(user.message);
+  if (requiredRoles.indexOf(user.role) === -1) {
+    throw new Error(&#x27;Bạn không có quyền thực hiện thao tác này&#x27;);
+  }
+  return user;
+}
+
+// === VÍ DỤ ÁP DỤNG: Bảo vệ hàm xóa sản phẩm ===
+function deleteProduct(productId) {
+  checkPermission([&#x27;admin&#x27;]);  // Chỉ admin mới được xóa
+  
+  // ... code xóa sản phẩm ...
+}
+
+// === VÍ DỤ: Bảo vệ hàm tạo phiếu nhập/xuất kho ===
+function createTransaction(transData) {
+  checkPermission([&#x27;admin&#x27;, &#x27;warehouse_staff&#x27;]);  // Admin + Thủ kho
+  
+  // ... code tạo phiếu ...
+}</code></pre></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-80d1-9827-eebbc22024dc" class=""><mark class="highlight-default">Bước 3: Frontend kiểm tra quyền khi tải trang (</mark><mark class="highlight-default"><code>JavaScript.html</code></mark><mark class="highlight-default">)</mark></h3></div><div style="display:contents" dir="auto"><p id="34121b12-971d-8006-87f3-ffba62aa1805" class=""><mark class="highlight-default">Khi Web App vừa mở, gọi </mark><mark class="highlight-default"><code>getCurrentUser()</code></mark><mark class="highlight-default"> để biết ai đang truy cập, rồi ẩn/hiện các tab và nút tương ứng:</mark></p></div><div style="display:contents" dir="auto"><pre id="34121b12-971d-800b-ad3c-dd53c0b73619" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">// Biến global lưu thông tin user hiện tại
+let currentUser = null;
+
+// Gọi ngay khi trang tải xong
+window.onload = function() {
+  google.script.run
+    .withSuccessHandler(function(user) {
+      if (user.error) {
+        // Chưa đăng nhập hoặc không có quyền → hiển thị trang lỗi
+        document.getElementById(&#x27;main-content&#x27;).style.display = &#x27;none&#x27;;
+        document.getElementById(&#x27;access-denied&#x27;).style.display = &#x27;block&#x27;;
+        document.getElementById(&#x27;error-message&#x27;).innerText = user.message;
+        return;
+      }
+      
+      currentUser = user;
+      document.getElementById(&#x27;user-display&#x27;).innerText = user.fullName + &#x27; (&#x27; + user.role + &#x27;)&#x27;;
+      
+      // Áp dụng phân quyền giao diện
+      applyPermissions(user.role);
+      
+      // Load dữ liệu Dashboard
+      loadDashboard();
+    })
+    .withFailureHandler(function(err) {
+      alert(&#x27;Lỗi: &#x27; + err.message);
+    })
+    .getCurrentUser();
+};
+
+/**
+ * Ẩn/hiện các thành phần UI dựa trên role
+ */
+function applyPermissions(role) {
+  // Ẩn tab &quot;Nhà cung cấp&quot; và &quot;Quản lý Users&quot; — chỉ admin thấy
+  if (role !== &#x27;admin&#x27;) {
+    document.getElementById(&#x27;tab-suppliers&#x27;).style.display = &#x27;none&#x27;;
+    document.getElementById(&#x27;tab-users&#x27;).style.display = &#x27;none&#x27;;
+  }
+  
+  // Ẩn các nút Thêm/Sửa/Xóa sản phẩm — chỉ admin thấy
+  if (role !== &#x27;admin&#x27;) {
+    document.querySelectorAll(&#x27;.admin-only&#x27;).forEach(function(el) {
+      el.style.display = &#x27;none&#x27;;
+    });
+  }
+  
+  // Ẩn form Nhập/Xuất kho — viewer không được thao tác
+  if (role === &#x27;viewer&#x27;) {
+    document.querySelectorAll(&#x27;.staff-only&#x27;).forEach(function(el) {
+      el.style.display = &#x27;none&#x27;;
+    });
+  }
+}</code></pre></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-8071-ba9f-cf5b5a8d251a" class=""><mark class="highlight-default">Bước 4: Đánh dấu các thành phần UI cần phân quyền (</mark><mark class="highlight-default"><code>Index.html</code></mark><mark class="highlight-default">)</mark></h3></div><div style="display:contents" dir="auto"><p id="34121b12-971d-8055-a6f1-d43c2029a96b" class=""><mark class="highlight-default">Dùng CSS class để đánh dấu các nút/form cần kiểm soát:</mark></p></div><div style="display:contents" dir="auto"><pre id="34121b12-971d-804a-8c97-ed145e13cf76" class="code code-wrap"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;!-- Tab navigation --&gt;
+&lt;li class=&quot;nav-item&quot;&gt;
+  &lt;a class=&quot;nav-link&quot; id=&quot;tab-suppliers&quot;&gt;👥 Nhà cung cấp&lt;/a&gt;
+&lt;/li&gt;
+&lt;li class=&quot;nav-item&quot;&gt;
+  &lt;a class=&quot;nav-link&quot; id=&quot;tab-users&quot;&gt;🔐 Quản lý Users&lt;/a&gt;
+&lt;/li&gt;
+
+&lt;!-- Nút chỉ Admin thấy --&gt;
+&lt;button class=&quot;btn btn-primary admin-only&quot; onclick=&quot;showAddProductForm()&quot;&gt;
+  + Thêm sản phẩm
+&lt;/button&gt;
+
+&lt;!-- Form chỉ Admin + Thủ kho thấy --&gt;
+&lt;div class=&quot;staff-only&quot;&gt;
+  &lt;h5&gt;Tạo phiếu Nhập/Xuất kho&lt;/h5&gt;
+  &lt;!-- form fields --&gt;
+&lt;/div&gt;
+
+&lt;!-- Trang Access Denied (ẩn mặc định) --&gt;
+&lt;div id=&quot;access-denied&quot; style=&quot;display:none&quot; class=&quot;text-center mt-5&quot;&gt;
+  &lt;h2&gt;⛔ Truy cập bị từ chối&lt;/h2&gt;
+  &lt;p id=&quot;error-message&quot;&gt;&lt;/p&gt;
+  &lt;p&gt;Vui lòng liên hệ Admin để được cấp quyền.&lt;/p&gt;
+&lt;/div&gt;</code></pre></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-8094-8b86-d226e483c290" class=""><mark class="highlight-default">Tổng kết luồng phân quyền</mark></h3></div><div style="display:contents" dir="auto"><pre id="34121b12-971d-809e-b05d-cc3e5ee61436" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">User mở Web App
+     ↓
+Frontend gọi google.script.run.getCurrentUser()
+     ↓
+Backend: Session.getActiveUser().getEmail() → tra sheet Users
+     ↓
+  ┌─ Không tìm thấy email → Hiển thị &quot;Truy cập bị từ chối&quot;
+  ├─ Active = FALSE → Hiển thị &quot;Tài khoản bị vô hiệu hóa&quot;
+  └─ Tìm thấy + Active → Trả về {role, fullName, ...}
+     ↓
+Frontend: applyPermissions(role)
+     ↓
+  ┌─ admin → Hiện tất cả (6 tabs, mọi nút CRUD)
+  ├─ warehouse_staff → Ẩn tab NCC + Users, ẩn nút sửa/xóa SP, hiện form nhập/xuất
+  └─ viewer → Ẩn tab NCC + Users, ẩn mọi nút thao tác, chỉ xem
+     ↓
+Khi user bấm nút thao tác (vd: Xóa SP)
+     ↓
+Backend: checkPermission([&#x27;admin&#x27;]) → Nếu sai role → throw Error</code></pre></div><div style="display:contents" dir="auto"><blockquote id="34121b12-971d-8078-97cd-c566e54f503f" class=""><div style="display:contents" dir="auto"><p id="34121b12-971d-80a9-a8f7-f85989e86a15" class=""><mark class="highlight-default">⚠️ </mark><mark class="highlight-default"><strong>QUAN TRỌNG:</strong></mark><mark class="highlight-default"> Phải check quyền ở </mark><mark class="highlight-default"><strong>CẢ 2 PHÍA</strong></mark><mark class="highlight-default"> (frontend + backend)! Frontend ẩn nút chỉ là UX — người dùng vẫn có thể gọi hàm backend từ DevTools. Backend check quyền mới là </mark><mark class="highlight-default"><strong>bảo mật thật sự</strong></mark><mark class="highlight-default">.</mark></p></div></blockquote></div><div style="display:contents" dir="auto"><h3 id="34121b12-971d-800a-b7b1-ca91e1b956bf" class=""><mark class="highlight-default">Tiêu chí đạt</mark></h3></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-80d5-8ee4-f433256817eb" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default">Database đúng cấu trúc 7 sheets (bao gồm sheet Users)</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8023-bcd5-cca3ba39349c" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default">Dashboard hiển thị đúng summary cards + 2 biểu đồ</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8081-a517-e0a314e50210" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default">CRUD Sản phẩm hoạt động (có dropdown Danh mục + NCC)</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8021-81fa-c8ccc632a7cd" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default">CRUD Nhà cung cấp hoạt động</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8016-ad69-caaa01ac54bb" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default">Nhập/Xuất kho ghi đúng vào Transactions</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-809c-916e-fa5a93b0bdbd" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default">Xuất kho có validate tồn kho</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-80c4-bde7-d1f72dae5ed9" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default">Tồn kho hiển thị đúng (tính từ Transactions)</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8032-947d-d4aca05701f8" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default">Trạng thái tồn kho hiển thị đúng màu (🟢🟡🔴)</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-8050-ba75-f47cc111596c" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default">Email cảnh báo gửi được khi tồn kho thấp</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-80f5-a47e-eed8173d2f68" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default"><strong>Phân quyền đúng:</strong></mark><mark class="highlight-default"> admin thấy tất cả, warehouse_staff thao tác kho, viewer chỉ xem</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-80cc-a2c1-fe09908c7bd6" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default"><strong>Backend check quyền:</strong></mark><mark class="highlight-default"> gọi trực tiếp hàm CRUD từ DevTools bị từ chối nếu sai role</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-80d2-b22c-cf8d9c3dc63f" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default">Tab Quản lý Users hoạt động (CRUD users, chỉ admin truy cập)</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><ul id="34121b12-971d-80f4-afb0-e628a6506746" class="to-do-list"><li><div class="checkbox checkbox-off"></div> <span class="to-do-children-unchecked"><mark class="highlight-default">Web App deploy thành công và truy cập được qua URL</mark></span><div class="indented"></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="34121b12-971d-8042-bf42-eba69c1a1423" class=""><mark class="highlight-default">📌 Hướng dẫn làm bài</mark></h2></div><div style="display:contents" dir="auto"><ol type="1" id="34121b12-971d-803e-9224-c103d3cf79a3" class="numbered-list" start="1"><li><mark class="highlight-default"><strong>Bắt đầu từ Database:</strong></mark><mark class="highlight-default"> Tạo Google Sheets và điền dữ liệu mẫu trước</mark></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="34121b12-971d-8005-b8d3-fe6366beb247" class="numbered-list" start="2"><li><mark class="highlight-default"><strong>Dùng AI hỗ trợ:</strong></mark><mark class="highlight-default"> Copy yêu cầu từng bài và gửi cho AI để generate code — nhưng </mark><mark class="highlight-default"><strong>phải đọc hiểu từng dòng</strong></mark><mark class="highlight-default"> trước khi sử dụng</mark></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="34121b12-971d-80c4-b85b-d0fd89896404" class="numbered-list" start="3"><li><mark class="highlight-default"><strong>Deploy &amp; Test:</strong></mark><mark class="highlight-default"> Sau khi paste code, deploy và test từng chức năng một</mark></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="34121b12-971d-80b0-8e33-c1525bbe87a8" class="numbered-list" start="4"><li><mark class="highlight-default"><strong>Debug:</strong></mark><mark class="highlight-default"> Khi gặp lỗi, vào </mark><mark class="highlight-default"><strong>Executions</strong></mark><mark class="highlight-default"> (menu bên trái Apps Script Editor) để đọc log</mark></li></ol></div><div style="display:contents" dir="auto"><blockquote id="34121b12-971d-80a4-bafa-f0d3fe9f55fd" class=""><div style="display:contents" dir="auto"><p id="34121b12-971d-8019-98db-c4e684f0bc42" class=""><mark class="highlight-default">💡 </mark><mark class="highlight-default"><strong>Mẹo:</strong></mark><mark class="highlight-default"> Làm Bài 1 trước vì nhẹ hơn và tận dụng được code đã học trong buổi. Bài 2 nặng hơn, nên chia nhỏ ra làm từng tab một.</mark></p></div></blockquote></div><div style="display:contents" dir="auto"><p id="34121b12-971d-80c3-af1a-f825e8df60ab" class=""><em><mark class="highlight-default">Chúc các bạn thực hành thành công! 🚀</mark></em></p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

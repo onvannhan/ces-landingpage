@@ -1,0 +1,590 @@
+<script>
+// ─── Global state ────────────────────────────────────────────
+var currentUser   = null;
+var allProducts   = [];
+var allSuppliers  = [];
+var allCategories = [];
+
+var productModal  = null;
+var supplierModal = null;
+var userModal     = null;
+
+// ─── Init ────────────────────────────────────────────────────
+window.onload = function () {
+  google.charts.load('current', { packages: ['corechart'] });
+  google.charts.setOnLoadCallback(function() {});
+
+  productModal  = new bootstrap.Modal(document.getElementById('productModal'));
+  supplierModal = new bootstrap.Modal(document.getElementById('supplierModal'));
+  userModal     = new bootstrap.Modal(document.getElementById('userModal'));
+
+  // Kiểm tra localStorage — nếu đã đăng nhập trước đó thì không cần đăng nhập lại
+  var saved = localStorage.getItem('wms_user');
+  if (saved) {
+    try {
+      var user = JSON.parse(saved);
+      initApp(user);
+      return;
+    } catch (e) { localStorage.removeItem('wms_user'); }
+  }
+
+  // Cho phép Enter ở form login
+  document.getElementById('login-password').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') login();
+  });
+};
+
+// ─── Auth ────────────────────────────────────────────────────
+function login() {
+  var email    = document.getElementById('login-email').value.trim();
+  var password = document.getElementById('login-password').value;
+  var alert    = document.getElementById('login-alert');
+  var spinner  = document.getElementById('login-spinner');
+  var btn      = document.getElementById('login-btn');
+
+  if (!email || !password) {
+    alert.textContent = 'Vui lòng nhập đầy đủ email và mật khẩu.';
+    alert.classList.remove('d-none');
+    return;
+  }
+  alert.classList.add('d-none');
+  spinner.classList.remove('d-none');
+  btn.disabled = true;
+
+  google.script.run
+    .withSuccessHandler(function (result) {
+      spinner.classList.add('d-none');
+      btn.disabled = false;
+      if (result.success) {
+        localStorage.setItem('wms_user', JSON.stringify(result));
+        initApp(result);
+      } else {
+        alert.textContent = result.message;
+        alert.classList.remove('d-none');
+      }
+    })
+    .withFailureHandler(function (err) {
+      spinner.classList.add('d-none');
+      btn.disabled = false;
+      alert.textContent = 'Lỗi hệ thống: ' + err.message;
+      alert.classList.remove('d-none');
+    })
+    .checkLogin(email, password);
+}
+
+function logout() {
+  localStorage.removeItem('wms_user');
+  currentUser = null;
+  document.getElementById('main-app').style.display    = 'none';
+  document.getElementById('login-screen').style.display = '';
+  document.getElementById('login-email').value    = '';
+  document.getElementById('login-password').value = '';
+}
+
+function initApp(user) {
+  currentUser = user;
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('main-app').style.display     = '';
+  document.getElementById('user-display').textContent   = user.fullName + ' (' + _roleLabel(user.role) + ')';
+
+  applyPermissions(user.role);
+  showTab('dashboard');
+}
+
+// ─── Permissions ─────────────────────────────────────────────
+function applyPermissions(role) {
+  // Admin: thấy tất cả
+  if (role === 'admin') {
+    document.getElementById('tab-suppliers').style.display = '';
+    document.getElementById('tab-users').style.display     = '';
+    document.querySelectorAll('.admin-only').forEach(function(el) { el.classList.remove('d-none'); });
+    document.querySelectorAll('.staff-only').forEach(function(el) { el.classList.remove('d-none'); });
+    return;
+  }
+  // Warehouse staff: thao tác kho, không quản lý SP / NCC / Users
+  if (role === 'warehouse_staff') {
+    document.getElementById('tab-suppliers').style.display = 'none';
+    document.getElementById('tab-users').style.display     = 'none';
+    document.querySelectorAll('.admin-only').forEach(function(el) { el.classList.add('d-none'); });
+    document.querySelectorAll('.staff-only').forEach(function(el) { el.classList.remove('d-none'); });
+    return;
+  }
+  // Viewer: chỉ xem
+  document.getElementById('tab-suppliers').style.display = 'none';
+  document.getElementById('tab-users').style.display     = 'none';
+  document.querySelectorAll('.admin-only').forEach(function(el) { el.classList.add('d-none'); });
+  document.querySelectorAll('.staff-only').forEach(function(el) { el.classList.add('d-none'); });
+}
+
+// ─── Tabs ────────────────────────────────────────────────────
+function showTab(name) {
+  document.querySelectorAll('.tab-content-pane').forEach(function(p) { p.classList.add('d-none'); });
+  document.querySelectorAll('.tab-link').forEach(function(a) { a.classList.remove('active'); });
+
+  var pane = document.getElementById('tab-' + name);
+  if (pane) pane.classList.remove('d-none');
+
+  // Highlight nav link
+  document.querySelectorAll('.tab-link').forEach(function(a) {
+    if (a.getAttribute('onclick') && a.getAttribute('onclick').includes("'" + name + "'")) {
+      a.classList.add('active');
+    }
+  });
+
+  // Load data for the tab
+  if (name === 'dashboard')    loadDashboard();
+  if (name === 'products')     loadProducts();
+  if (name === 'transactions') loadTransactions();
+  if (name === 'alerts')       loadAlerts();
+  if (name === 'suppliers')    loadSuppliers();
+  if (name === 'users')        loadUsers();
+}
+
+// ─── Dashboard ───────────────────────────────────────────────
+function loadDashboard() {
+  showLoading(true);
+  google.script.run
+    .withSuccessHandler(function(data) {
+      showLoading(false);
+      document.getElementById('stat-total-products').textContent = data.totalProducts;
+      document.getElementById('stat-monthly-tx').textContent     = data.monthlyTransactions;
+      document.getElementById('stat-low-stock').textContent      = data.lowStockCount;
+      document.getElementById('stat-total-value').textContent    = _formatMoney(data.totalValue);
+
+      // Alert badge
+      var badge = document.getElementById('alert-badge');
+      if (data.lowStockCount > 0) {
+        badge.textContent = data.lowStockCount;
+        badge.classList.remove('d-none');
+      } else {
+        badge.classList.add('d-none');
+      }
+
+      _drawPieChart(data.categoryStock);
+      _drawBarChart(data.top5Products);
+    })
+    .withFailureHandler(function(err) { showLoading(false); showToast('Lỗi tải dashboard: ' + err.message, 'danger'); })
+    .getDashboardData();
+}
+
+function _drawPieChart(catStock) {
+  var dataArr = [['Danh mục', 'Tồn kho']];
+  Object.keys(catStock).forEach(function(k) { dataArr.push([k, catStock[k]]); });
+  if (dataArr.length <= 1) { document.getElementById('chart-pie').innerHTML = '<p class="text-center text-muted mt-5">Chưa có dữ liệu</p>'; return; }
+  var data    = google.visualization.arrayToDataTable(dataArr);
+  var options = { pieHole: 0.4, legend: { position: 'bottom' }, chartArea: { width: '100%', height: '80%' }, colors: ['#0d6efd','#198754','#ffc107','#dc3545','#6f42c1'] };
+  new google.visualization.PieChart(document.getElementById('chart-pie')).draw(data, options);
+}
+
+function _drawBarChart(top5) {
+  var dataArr = [['Sản phẩm', 'Tồn kho', { role: 'style' }]];
+  var colors  = ['#0d6efd','#198754','#ffc107','#dc3545','#6f42c1'];
+  top5.forEach(function(p, i) { dataArr.push([p.name, p.stock, 'color: ' + colors[i % colors.length]]); });
+  if (dataArr.length <= 1) { document.getElementById('chart-bar').innerHTML = '<p class="text-center text-muted mt-5">Chưa có dữ liệu</p>'; return; }
+  var data    = google.visualization.arrayToDataTable(dataArr);
+  var options = { legend: 'none', chartArea: { width: '80%', height: '75%' }, bar: { groupWidth: '60%' }, hAxis: { textStyle: { fontSize: 11 } } };
+  new google.visualization.BarChart(document.getElementById('chart-bar')).draw(data, options);
+}
+
+// ─── Products ────────────────────────────────────────────────
+function loadProducts() {
+  showLoading(true);
+  google.script.run
+    .withSuccessHandler(function(products) {
+      showLoading(false);
+      allProducts = products;
+      var tbody = document.getElementById('products-tbody');
+      if (!products.length) { tbody.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-muted">Chưa có sản phẩm nào.</td></tr>'; return; }
+      tbody.innerHTML = products.map(function(p) {
+        var statusHtml = _stockStatusBadge(p.status, p.currentStock);
+        return '<tr>' +
+          '<td><code>' + p.productId + '</code></td>' +
+          '<td class="fw-semibold">' + _esc(p.productName) + '</td>' +
+          '<td>' + _esc(p.catName) + '</td>' +
+          '<td>' + _esc(p.supplierName) + '</td>' +
+          '<td>' + _esc(p.unit) + '</td>' +
+          '<td>' + _formatMoney(p.unitPrice) + '</td>' +
+          '<td class="fw-bold">' + p.currentStock + ' ' + _esc(p.unit) + '</td>' +
+          '<td>' + statusHtml + '</td>' +
+          '<td class="admin-only' + (currentUser && currentUser.role !== 'admin' ? ' d-none' : '') + '">' +
+            '<button class="btn btn-sm btn-outline-primary me-1" onclick="openProductModal(' + JSON.stringify(p).replace(/"/g, '&quot;') + ')"><i class="fas fa-edit"></i></button>' +
+            '<button class="btn btn-sm btn-outline-danger" onclick="deleteProduct(\'' + p.productId + '\')"><i class="fas fa-trash"></i></button>' +
+          '</td></tr>';
+      }).join('');
+    })
+    .withFailureHandler(function(err) { showLoading(false); showToast('Lỗi tải sản phẩm: ' + err.message, 'danger'); })
+    .getProducts();
+}
+
+function openProductModal(product) {
+  document.getElementById('pm-id').value       = product ? product.productId  : '';
+  document.getElementById('pm-name').value     = product ? product.productName: '';
+  document.getElementById('pm-unit').value     = product ? product.unit       : '';
+  document.getElementById('pm-price').value    = product ? product.unitPrice  : '';
+  document.getElementById('pm-minstock').value = product ? product.minStock   : '';
+  document.getElementById('productModalTitle').textContent = product ? 'Sửa sản phẩm' : 'Thêm sản phẩm';
+
+  _populateDropdown('pm-cat', allCategories, 'catId', 'catName', product ? product.catId : '');
+  _populateDropdown('pm-sup', allSuppliers, 'supplierId', 'supplierName', product ? product.supplierId : '');
+
+  // Load categories & suppliers nếu chưa có
+  var needCat = allCategories.length === 0;
+  var needSup = allSuppliers.length === 0;
+  if (needCat || needSup) {
+    var done = 0;
+    var total = (needCat ? 1 : 0) + (needSup ? 1 : 0);
+    var finish = function() {
+      done++;
+      if (done === total) {
+        _populateDropdown('pm-cat', allCategories, 'catId', 'catName', product ? product.catId : '');
+        _populateDropdown('pm-sup', allSuppliers, 'supplierId', 'supplierName', product ? product.supplierId : '');
+      }
+    };
+    if (needCat) google.script.run.withSuccessHandler(function(c) { allCategories = c; finish(); }).getCategories();
+    if (needSup) google.script.run.withSuccessHandler(function(s) { allSuppliers = s; finish(); }).getSuppliers();
+  }
+  productModal.show();
+}
+
+function saveProduct() {
+  var id       = document.getElementById('pm-id').value;
+  var data = {
+    productId:   id,
+    productName: document.getElementById('pm-name').value.trim(),
+    catId:       document.getElementById('pm-cat').value,
+    supplierId:  document.getElementById('pm-sup').value,
+    unit:        document.getElementById('pm-unit').value.trim(),
+    unitPrice:   document.getElementById('pm-price').value,
+    minStock:    document.getElementById('pm-minstock').value
+  };
+  if (!data.productName) { showToast('Vui lòng nhập tên sản phẩm.', 'warning'); return; }
+
+  showLoading(true);
+  var fn = id ? google.script.run.withSuccessHandler(function(r) {
+    showLoading(false); productModal.hide();
+    if (r.success) { showToast('Đã cập nhật sản phẩm.', 'success'); loadProducts(); }
+    else showToast(r.message || 'Lỗi.', 'danger');
+  }).withFailureHandler(function(e) { showLoading(false); showToast(e.message, 'danger'); }).updateProduct(data, currentUser.email)
+  : google.script.run.withSuccessHandler(function(r) {
+    showLoading(false); productModal.hide();
+    if (r.success) { showToast('Đã thêm sản phẩm.', 'success'); loadProducts(); }
+    else showToast(r.message || 'Lỗi.', 'danger');
+  }).withFailureHandler(function(e) { showLoading(false); showToast(e.message, 'danger'); }).addProduct(data, currentUser.email);
+}
+
+function deleteProduct(productId) {
+  if (!confirm('Xóa sản phẩm ' + productId + '? Hành động này không thể hoàn tác.')) return;
+  showLoading(true);
+  google.script.run
+    .withSuccessHandler(function(r) { showLoading(false); showToast('Đã xóa sản phẩm.', 'success'); loadProducts(); })
+    .withFailureHandler(function(e) { showLoading(false); showToast(e.message, 'danger'); })
+    .deleteProduct(productId, currentUser.email);
+}
+
+// ─── Transactions ────────────────────────────────────────────
+function loadTransactions() {
+  // Populate dropdowns
+  var loadDone = 0;
+  var checkDone = function() {
+    loadDone++;
+    if (loadDone === 2) _refreshTransTable();
+  };
+
+  if (allProducts.length === 0) {
+    google.script.run.withSuccessHandler(function(p) {
+      allProducts = p;
+      _populateTxProductDropdown();
+      checkDone();
+    }).getProducts();
+  } else {
+    _populateTxProductDropdown();
+    checkDone();
+  }
+
+  if (allSuppliers.length === 0) {
+    google.script.run.withSuccessHandler(function(s) {
+      allSuppliers = s;
+      _populateDropdown('tx-supplier', allSuppliers, 'supplierId', 'supplierName', '');
+      checkDone();
+    }).getSuppliers();
+  } else {
+    _populateDropdown('tx-supplier', allSuppliers, 'supplierId', 'supplierName', '');
+    checkDone();
+  }
+}
+
+function _populateTxProductDropdown() {
+  var sel = document.getElementById('tx-product');
+  sel.innerHTML = allProducts.map(function(p) {
+    return '<option value="' + p.productId + '">' + _esc(p.productName) + ' (còn: ' + p.currentStock + ' ' + p.unit + ')</option>';
+  }).join('');
+}
+
+function _refreshTransTable() {
+  google.script.run
+    .withSuccessHandler(function(rows) {
+      var tbody = document.getElementById('transactions-tbody');
+      if (!rows.length) { tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted">Chưa có giao dịch nào.</td></tr>'; return; }
+      tbody.innerHTML = rows.map(function(r) {
+        return '<tr>' +
+          '<td><code>' + r.transId + '</code></td>' +
+          '<td>' + _esc(r.productName) + '</td>' +
+          '<td><span class="badge ' + (r.type === 'Nhập' ? 'bg-success' : 'bg-danger') + '">' + r.type + '</span></td>' +
+          '<td class="fw-bold">' + r.quantity + '</td>' +
+          '<td>' + _esc(r.note) + '</td>' +
+          '<td>' + _esc(r.createdBy) + '</td>' +
+          '<td>' + r.createdAt + '</td></tr>';
+      }).join('');
+    })
+    .withFailureHandler(function(err) { showToast('Lỗi tải giao dịch: ' + err.message, 'danger'); })
+    .getRecentTransactions(20);
+}
+
+function onTxTypeChange() {
+  var type    = document.getElementById('tx-type').value;
+  var supRow  = document.getElementById('tx-supplier-row');
+  supRow.style.display = (type === 'Nhập') ? '' : 'none';
+}
+
+function submitTransaction() {
+  var type      = document.getElementById('tx-type').value;
+  var productId = document.getElementById('tx-product').value;
+  var qty       = parseInt(document.getElementById('tx-qty').value);
+  var supId     = document.getElementById('tx-supplier').value;
+  var note      = document.getElementById('tx-note').value.trim();
+
+  if (!productId)        { showToast('Vui lòng chọn sản phẩm.', 'warning'); return; }
+  if (isNaN(qty) || qty <= 0) { showToast('Số lượng phải lớn hơn 0.', 'warning'); return; }
+
+  showLoading(true);
+  google.script.run
+    .withSuccessHandler(function(r) {
+      showLoading(false);
+      if (r.success) {
+        showToast('Tạo phiếu thành công: ' + r.transId, 'success');
+        document.getElementById('tx-qty').value  = '';
+        document.getElementById('tx-note').value = '';
+        // Refresh product list & transaction table
+        allProducts = [];
+        _refreshTransTable();
+        loadProducts();
+      } else {
+        showToast(r.message, 'danger');
+      }
+    })
+    .withFailureHandler(function(e) { showLoading(false); showToast(e.message, 'danger'); })
+    .createTransaction({ productId: productId, type: type, quantity: qty, supplierId: supId, note: note }, currentUser.email);
+}
+
+// ─── Alerts ──────────────────────────────────────────────────
+function loadAlerts() {
+  showLoading(true);
+  google.script.run
+    .withSuccessHandler(function(rows) {
+      showLoading(false);
+      var tbody = document.getElementById('alerts-tbody');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center py-5 text-success"><i class="fas fa-check-circle fa-2x mb-2 d-block"></i>Tất cả sản phẩm đều đủ tồn kho!</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map(function(p) {
+        return '<tr class="table-danger">' +
+          '<td><code>' + p.productId + '</code></td>' +
+          '<td class="fw-semibold">' + _esc(p.productName) + '</td>' +
+          '<td class="fw-bold text-danger">' + p.currentStock + '</td>' +
+          '<td>' + p.minStock + '</td>' +
+          '<td>' + _esc(p.supplierName) + '</td>' +
+          '<td>' + _esc(p.supplierPhone) + '</td></tr>';
+      }).join('');
+    })
+    .withFailureHandler(function(e) { showLoading(false); showToast(e.message, 'danger'); })
+    .getLowStockProducts();
+}
+
+function sendAlerts() {
+  if (!confirm('Gửi email cảnh báo đến tất cả người nhận đang hoạt động?')) return;
+  showLoading(true);
+  google.script.run
+    .withSuccessHandler(function(r) {
+      showLoading(false);
+      showToast(r.message, r.success ? 'success' : 'danger');
+    })
+    .withFailureHandler(function(e) { showLoading(false); showToast(e.message, 'danger'); })
+    .sendAlertEmails(currentUser.email);
+}
+
+// ─── Suppliers ───────────────────────────────────────────────
+function loadSuppliers() {
+  showLoading(true);
+  google.script.run
+    .withSuccessHandler(function(suppliers) {
+      showLoading(false);
+      allSuppliers = suppliers;
+      var tbody = document.getElementById('suppliers-tbody');
+      if (!suppliers.length) { tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted">Chưa có nhà cung cấp nào.</td></tr>'; return; }
+      tbody.innerHTML = suppliers.map(function(s) {
+        return '<tr>' +
+          '<td><code>' + s.supplierId + '</code></td>' +
+          '<td class="fw-semibold">' + _esc(s.supplierName) + '</td>' +
+          '<td>' + _esc(s.contactPerson) + '</td>' +
+          '<td>' + _esc(s.phone) + '</td>' +
+          '<td>' + _esc(s.email) + '</td>' +
+          '<td>' + _esc(s.address) + '</td>' +
+          '<td>' +
+            '<button class="btn btn-sm btn-outline-primary me-1" onclick="openSupplierModal(' + JSON.stringify(s).replace(/"/g, '&quot;') + ')"><i class="fas fa-edit"></i></button>' +
+            '<button class="btn btn-sm btn-outline-danger" onclick="deleteSupplier(\'' + s.supplierId + '\')"><i class="fas fa-trash"></i></button>' +
+          '</td></tr>';
+      }).join('');
+    })
+    .withFailureHandler(function(e) { showLoading(false); showToast(e.message, 'danger'); })
+    .getSuppliers();
+}
+
+function openSupplierModal(s) {
+  document.getElementById('sm-id').value      = s ? s.supplierId    : '';
+  document.getElementById('sm-name').value    = s ? s.supplierName  : '';
+  document.getElementById('sm-contact').value = s ? s.contactPerson : '';
+  document.getElementById('sm-phone').value   = s ? s.phone         : '';
+  document.getElementById('sm-email').value   = s ? s.email         : '';
+  document.getElementById('sm-address').value = s ? s.address       : '';
+  document.getElementById('supplierModalTitle').textContent = s ? 'Sửa nhà cung cấp' : 'Thêm nhà cung cấp';
+  supplierModal.show();
+}
+
+function saveSupplier() {
+  var id   = document.getElementById('sm-id').value;
+  var data = {
+    supplierId:    id,
+    supplierName:  document.getElementById('sm-name').value.trim(),
+    contactPerson: document.getElementById('sm-contact').value.trim(),
+    phone:         document.getElementById('sm-phone').value.trim(),
+    email:         document.getElementById('sm-email').value.trim(),
+    address:       document.getElementById('sm-address').value.trim()
+  };
+  if (!data.supplierName) { showToast('Vui lòng nhập tên nhà cung cấp.', 'warning'); return; }
+
+  showLoading(true);
+  var fn = id
+    ? google.script.run.withSuccessHandler(function(r) { showLoading(false); supplierModal.hide(); showToast('Đã cập nhật NCC.', 'success'); loadSuppliers(); }).withFailureHandler(function(e){ showLoading(false); showToast(e.message,'danger'); }).updateSupplier(data, currentUser.email)
+    : google.script.run.withSuccessHandler(function(r) { showLoading(false); supplierModal.hide(); if (r.success) { showToast('Đã thêm NCC.', 'success'); loadSuppliers(); } else showToast(r.message,'danger'); }).withFailureHandler(function(e){ showLoading(false); showToast(e.message,'danger'); }).addSupplier(data, currentUser.email);
+}
+
+function deleteSupplier(supplierId) {
+  if (!confirm('Xóa nhà cung cấp ' + supplierId + '?')) return;
+  showLoading(true);
+  google.script.run
+    .withSuccessHandler(function() { showLoading(false); showToast('Đã xóa NCC.', 'success'); loadSuppliers(); })
+    .withFailureHandler(function(e) { showLoading(false); showToast(e.message, 'danger'); })
+    .deleteSupplier(supplierId, currentUser.email);
+}
+
+// ─── Users ───────────────────────────────────────────────────
+function loadUsers() {
+  showLoading(true);
+  google.script.run
+    .withSuccessHandler(function(users) {
+      showLoading(false);
+      var tbody = document.getElementById('users-tbody');
+      if (!users.length) { tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted">Chưa có người dùng nào.</td></tr>'; return; }
+      tbody.innerHTML = users.map(function(u) {
+        var roleBadge = '<span class="badge ' + _roleBadgeClass(u.role) + '">' + _roleLabel(u.role) + '</span>';
+        var activeBadge = u.active
+          ? '<span class="badge bg-success">Hoạt động</span>'
+          : '<span class="badge bg-secondary">Vô hiệu</span>';
+        return '<tr>' +
+          '<td><code>' + u.userId + '</code></td>' +
+          '<td>' + _esc(u.email) + '</td>' +
+          '<td>' + _esc(u.fullName) + '</td>' +
+          '<td>' + roleBadge + '</td>' +
+          '<td>' + activeBadge + '</td>' +
+          '<td><button class="btn btn-sm btn-outline-primary" onclick="openUserModal(' + JSON.stringify(u).replace(/"/g,'&quot;') + ')"><i class="fas fa-edit"></i></button></td></tr>';
+      }).join('');
+    })
+    .withFailureHandler(function(e) { showLoading(false); showToast(e.message, 'danger'); })
+    .getUsers(currentUser.email);
+}
+
+function openUserModal(u) {
+  document.getElementById('um-id').value       = u ? u.userId   : '';
+  document.getElementById('um-email').value    = u ? u.email    : '';
+  document.getElementById('um-fullname').value = u ? u.fullName : '';
+  document.getElementById('um-role').value     = u ? u.role     : 'warehouse_staff';
+  document.getElementById('userModalTitle').textContent = u ? 'Sửa người dùng' : 'Thêm người dùng';
+
+  // Editing: show active toggle, hide password
+  var isEdit = !!u;
+  document.getElementById('um-password-row').style.display = isEdit ? 'none' : '';
+  document.getElementById('um-active-row').style.display   = isEdit ? ''     : 'none';
+  if (isEdit) document.getElementById('um-active').checked = u.active;
+
+  // Lock email when editing
+  document.getElementById('um-email').readOnly = isEdit;
+  userModal.show();
+}
+
+function saveUser() {
+  var id = document.getElementById('um-id').value;
+  var data = {
+    userId:   id,
+    email:    document.getElementById('um-email').value.trim(),
+    fullName: document.getElementById('um-fullname').value.trim(),
+    role:     document.getElementById('um-role').value,
+    active:   id ? document.getElementById('um-active').checked : true,
+    password: document.getElementById('um-password').value
+  };
+  if (!data.email || !data.fullName) { showToast('Vui lòng nhập đầy đủ thông tin.', 'warning'); return; }
+
+  showLoading(true);
+  var fn = id
+    ? google.script.run.withSuccessHandler(function(r) { showLoading(false); userModal.hide(); showToast('Đã cập nhật người dùng.', 'success'); loadUsers(); }).withFailureHandler(function(e){ showLoading(false); showToast(e.message,'danger'); }).updateUser(data, currentUser.email)
+    : google.script.run.withSuccessHandler(function(r) { showLoading(false); userModal.hide(); if (r.success) { showToast('Đã thêm người dùng.', 'success'); loadUsers(); } else showToast(r.message,'danger'); }).withFailureHandler(function(e){ showLoading(false); showToast(e.message,'danger'); }).addUser(data, currentUser.email);
+}
+
+// ─── Helpers ─────────────────────────────────────────────────
+function showLoading(show) {
+  var ov = document.getElementById('loading-overlay');
+  if (show) ov.classList.add('show'); else ov.classList.remove('show');
+}
+
+function showToast(msg, type) {
+  var toast    = document.getElementById('app-toast');
+  var toastBody = document.getElementById('toast-body');
+  toast.className = 'toast align-items-center text-white border-0 bg-' + (type || 'primary');
+  toastBody.textContent = msg;
+  new bootstrap.Toast(toast, { delay: 3500 }).show();
+}
+
+function _populateDropdown(selectId, items, valueKey, labelKey, selectedValue) {
+  var sel = document.getElementById(selectId);
+  sel.innerHTML = items.map(function(item) {
+    var val  = item[valueKey];
+    var lbl  = item[labelKey];
+    var sel2 = (val === selectedValue) ? ' selected' : '';
+    return '<option value="' + _esc(val) + '"' + sel2 + '>' + _esc(lbl) + '</option>';
+  }).join('');
+}
+
+function _stockStatusBadge(status, currentStock) {
+  if (status === 'critical') return '<span class="badge badge-critical">🔴 Hết hàng (' + currentStock + ')</span>';
+  if (status === 'warning')  return '<span class="badge badge-warning">🟡 Sắp hết (' + currentStock + ')</span>';
+  return '<span class="badge badge-ok">🟢 Đủ hàng (' + currentStock + ')</span>';
+}
+
+function _roleLabel(role) {
+  var map = { admin: 'Admin', warehouse_staff: 'Thủ kho', viewer: 'Xem' };
+  return map[role] || role;
+}
+
+function _roleBadgeClass(role) {
+  var map = { admin: 'role-admin', warehouse_staff: 'role-staff', viewer: 'role-viewer' };
+  return map[role] || 'bg-secondary';
+}
+
+function _formatMoney(value) {
+  return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(value || 0);
+}
+
+function _esc(str) {
+  return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
